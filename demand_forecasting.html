@@ -1,0 +1,339 @@
+{% extends 'layout.html' %}
+
+{% block title %}Demand Forecasting - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Demand Forecasting</li>
+            </ol>
+        </nav>
+        <h1 class="section-header">Demand Forecasting</h1>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Introduction to Forecasting</h2>
+                <p class="card-text">Demand forecasting is a decision-making process where managers predict future demand patterns using historical data and other information. Accurate forecasts are essential for effective planning of production, inventory, workforce, and other resources.</p>
+                
+                <div class="key-point my-4">
+                    <h5>Key Concept:</h5>
+                    <p>Forecasting involves predicting future events to guide current decision-making. While no forecast is perfect, the objective is to obtain the most accurate forecast possible using appropriate techniques.</p>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5>Forecasting Time Horizons:</h5>
+                        <ul>
+                            <li><strong>Short-range (up to 1 year):</strong> Used for planning purchasing, job scheduling, workforce levels, job assignments, and production levels</li>
+                            <li><strong>Medium-range (3 months to 3 years):</strong> Used for sales planning, production planning, budgeting, and analysis of operating plans</li>
+                            <li><strong>Long-range (3+ years):</strong> Used for planning new products, capital expenditures, facility location/expansion, and research & development</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Forecasting Applications in Operations:</h5>
+                        <ul>
+                            <li><strong>Capacity Planning:</strong> Determining long-term resource needs</li>
+                            <li><strong>Aggregate Planning:</strong> Medium-term decisions about production rates, workforce levels, and inventory</li>
+                            <li><strong>Inventory Management:</strong> Setting safety stock levels and reorder points</li>
+                            <li><strong>Scheduling:</strong> Short-term allocation of resources to specific tasks</li>
+                            <li><strong>Staffing:</strong> Planning workforce requirements across time periods</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Time Series Analysis</h2>
+                <p class="card-text">Time series analysis is a forecasting approach that uses historical data to identify patterns that can be projected into the future. It involves decomposing historical data into several components.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5>Components of Time Series:</h5>
+                        <ul>
+                            <li><strong>Level (L):</strong> The average value of the series</li>
+                            <li><strong>Trend (T):</strong> Long-term upward or downward movement in the data</li>
+                            <li><strong>Seasonality (S):</strong> Regular fluctuations related to calendar or seasonal factors</li>
+                            <li><strong>Noise (N):</strong> Random variation that cannot be explained by the model</li>
+                        </ul>
+                        
+                        <div class="formula">
+                            <strong>Time Series Decomposition:</strong><br>
+                            Time Series = Level + Trend + Seasonality + Noise
+                        </div>
+                        
+                        <p class="mt-3">Understanding these components helps in selecting appropriate forecasting methods:</p>
+                        <ul>
+                            <li>Data with strong trends may require trend-adjusted methods</li>
+                            <li>Seasonal patterns need seasonal adjustments</li>
+                            <li>Highly random data might benefit from methods that smooth out noise</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="chart-container">
+                            <canvas id="time-series-chart"></canvas>
+                        </div>
+                        <p class="text-center text-muted small mt-2">Decomposition of a time series into its components</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Forecasting Methods</h2>
+                <p class="card-text">Several forecasting methods are available, each with advantages in different situations. The choice of method depends on data patterns, forecast horizon, available data, and required accuracy.</p>
+                
+                <div class="table-responsive mt-4">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                                <th>Formula</th>
+                                <th>Best Used When</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Naïve Method</strong></td>
+                                <td>Uses the most recent observation as the forecast for the next period</td>
+                                <td>F<sub>t+1</sub> = A<sub>t</sub></td>
+                                <td>Data has no clear pattern, for very short-term forecasts, or as a benchmark</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Simple Moving Average (SMA)</strong></td>
+                                <td>Average of the n most recent observations</td>
+                                <td>F<sub>t+1</sub> = (A<sub>t</sub> + A<sub>t-1</sub> + ... + A<sub>t-n+1</sub>) / n</td>
+                                <td>Data is relatively stable with minimal trend or seasonality</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Weighted Moving Average (WMA)</strong></td>
+                                <td>Weighted average of recent observations, with more weight given to more recent data</td>
+                                <td>F<sub>t+1</sub> = (w<sub>1</sub>A<sub>t</sub> + w<sub>2</sub>A<sub>t-1</sub> + ... + w<sub>n</sub>A<sub>t-n+1</sub>) / Σw</td>
+                                <td>Recent observations are more indicative of the future than older ones</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Simple Exponential Smoothing (SES)</strong></td>
+                                <td>Weighted average of the previous forecast and the most recent observation</td>
+                                <td>F<sub>t+1</sub> = αA<sub>t</sub> + (1-α)F<sub>t</sub></td>
+                                <td>Data has no trend or seasonality but fluctuates around a relatively constant level</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="key-point mt-4">
+                    <h5>Choosing the Right Method:</h5>
+                    <p>No single forecasting model is consistently better than the others. The best method depends on factors such as:</p>
+                    <ul>
+                        <li>The demand pattern (trend, seasonality, stability)</li>
+                        <li>Forecast horizon (short-term vs. long-term)</li>
+                        <li>Randomness in the data</li>
+                        <li>Accuracy measure being used</li>
+                        <li>Length of the time series (available historical data)</li>
+                    </ul>
+                </div>
+                
+                <div class="alert alert-info mt-4" role="alert">
+                    <strong>Weight Selection in Exponential Smoothing:</strong> In Simple Exponential Smoothing (SES), larger alpha values (α) mean the model focuses more on recent observations, making it more responsive to changes but potentially more susceptible to random fluctuations. Smaller alpha values mean more history is considered, resulting in smoother forecasts.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Measuring Forecast Accuracy</h2>
+                <p class="card-text">Evaluating forecast accuracy is essential for improving forecasting methods and making informed decisions. Several measures can be used to quantify forecast errors.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="formula">
+                            <strong>Forecast Error:</strong><br>
+                            Error = Actual - Forecast
+                        </div>
+                        
+                        <h5 class="mt-4">Error Measurements:</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Measure</th>
+                                        <th>Formula</th>
+                                        <th>Description</th>
+                                        <th>Advantages/Limitations</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Mean Absolute Error (MAE)</strong></td>
+                                        <td>MAE = Σ|A<sub>t</sub> - F<sub>t</sub>| / n</td>
+                                        <td>Average of absolute errors</td>
+                                        <td>Easy to understand, less sensitive to outliers than MSE</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mean Squared Error (MSE)</strong></td>
+                                        <td>MSE = Σ(A<sub>t</sub> - F<sub>t</sub>)<sup>2</sup> / n</td>
+                                        <td>Average of squared errors</td>
+                                        <td>Penalizes large errors more heavily, useful for critical applications</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mean Absolute Percentage Error (MAPE)</strong></td>
+                                        <td>MAPE = Σ|A<sub>t</sub> - F<sub>t</sub>| / A<sub>t</sub> × 100% / n</td>
+                                        <td>Average of percentage errors</td>
+                                        <td>Scale-independent, allows comparison across different products, but cannot be used when actual values include zeros</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="alert alert-warning mt-4" role="alert">
+                            <strong>Important Note:</strong> If historical data contains zeros (i.e., no demand for some periods), the MAPE cannot be used since it involves division by the actual value.
+                        </div>
+                        
+                        <h5 class="mt-4">Using Error Measures:</h5>
+                        <ul>
+                            <li><strong>Method Selection:</strong> Compare different forecasting methods based on their error measures</li>
+                            <li><strong>Parameter Tuning:</strong> Adjust parameters (like α in SES or n in SMA) to minimize errors</li>
+                            <li><strong>Setting Safety Stocks:</strong> Use error measures to determine appropriate safety stock levels</li>
+                            <li><strong>Forecast Monitoring:</strong> Track errors over time to detect when a forecasting method needs revision</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Practical Example: Retail Sales Forecasting</h2>
+                <p class="card-text">Let's explore a practical example of forecasting monthly sales for a retail store to illustrate the application of different forecasting methods.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5>Scenario:</h5>
+                        <p>A retail store has collected monthly sales data for the past 12 months and needs to forecast sales for the next month to plan inventory and staffing.</p>
+                        
+                        <h6 class="mt-4">Historical Sales Data:</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Jan</th>
+                                        <th>Feb</th>
+                                        <th>Mar</th>
+                                        <th>Apr</th>
+                                        <th>May</th>
+                                        <th>Jun</th>
+                                        <th>Jul</th>
+                                        <th>Aug</th>
+                                        <th>Sep</th>
+                                        <th>Oct</th>
+                                        <th>Nov</th>
+                                        <th>Dec</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Sales</strong></td>
+                                        <td>142</td>
+                                        <td>156</td>
+                                        <td>165</td>
+                                        <td>178</td>
+                                        <td>184</td>
+                                        <td>196</td>
+                                        <td>210</td>
+                                        <td>221</td>
+                                        <td>185</td>
+                                        <td>162</td>
+                                        <td>148</td>
+                                        <td>137</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <h6 class="mt-4">Applying Different Forecasting Methods:</h6>
+                        <ol>
+                            <li>
+                                <strong>Naïve Method:</strong>
+                                <p>Forecast for January (next month) = December sales = 137</p>
+                            </li>
+                            <li>
+                                <strong>3-Month Simple Moving Average:</strong>
+                                <p>Forecast for January = (137 + 148 + 162) / 3 = 149</p>
+                            </li>
+                            <li>
+                                <strong>Weighted Moving Average (Weights: 3,2,1):</strong>
+                                <p>Forecast for January = (3×137 + 2×148 + 1×162) / (3+2+1) = 144.8</p>
+                            </li>
+                            <li>
+                                <strong>Simple Exponential Smoothing (α = 0.2):</strong>
+                                <p>Starting with an initial forecast of 142 for January of the previous year:<br>
+                                Through recursive calculation over the 12 months (details omitted):<br>
+                                Forecast for January = 0.2×137 + 0.8×(previous forecast) = 142.6</p>
+                            </li>
+                        </ol>
+                        
+                        <h6 class="mt-4">Evaluating the Methods:</h6>
+                        <p>To determine which method performs best, we would calculate error measures (MAE, MSE, MAPE) for each method using historical data, then select the method with the lowest error.</p>
+                        
+                        <div class="alert alert-success mt-4" role="alert">
+                            <strong>Insights:</strong> While this example shows basic calculations, in practice, forecasting would typically involve testing multiple methods, considering seasonality, and potentially combining forecasts. Software tools can automate these calculations and help visualize trends.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Self-Check Questions</h2>
+                <ol>
+                    <li class="mb-2">What are the four components of a time series, and how does each impact forecasting?</li>
+                    <li class="mb-2">How does the Weighted Moving Average differ from the Simple Moving Average? What advantage does it offer?</li>
+                    <li class="mb-2">What is the effect of using a larger alpha value in Simple Exponential Smoothing?</li>
+                    <li class="mb-2">Why can't MAPE be used when historical data contains zeros?</li>
+                    <li class="mb-2">What factors should be considered when selecting a forecasting method for a specific situation?</li>
+                </ol>
+                <div class="mt-4">
+                    <a href="/quiz" class="btn btn-primary">Take Quiz on Demand Forecasting</a>
+                    <a href="/calculators" class="btn btn-success ms-2">Try Forecasting Calculator</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

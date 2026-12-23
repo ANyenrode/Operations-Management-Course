@@ -1,0 +1,117 @@
+{% extends 'layout.html' %}
+
+{% block title %}Quiz - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Quiz</li>
+            </ol>
+        </nav>
+        <h1 class="section-header">Self-Assessment Quiz</h1>
+        <p class="lead">Test your knowledge of operations management concepts with these interactive quizzes. Select answers and receive immediate feedback to reinforce your learning.</p>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <ul class="nav nav-tabs card-header-tabs" id="quiz-tabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab" aria-controls="general" aria-selected="true">General Quiz</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="topics-tab" data-bs-toggle="tab" data-bs-target="#topics" type="button" role="tab" aria-controls="topics" aria-selected="false">Topic-Specific</button>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body">
+                <div class="tab-content" id="quiz-tab-content">
+                    <!-- General Quiz -->
+                    <div class="tab-pane fade show active" id="general" role="tabpanel" aria-labelledby="general-tab">
+                        <h2 class="card-title h4 mb-4">Operations Management General Quiz</h2>
+                        <p>This quiz covers concepts from all topics in the Operations Management course. Test your overall understanding of the key principles and applications.</p>
+                        
+                        <div class="quiz-container">
+                            <div id="quiz-container">
+                                <!-- Quiz questions will be generated here by quiz.js -->
+                            </div>
+                            
+                            <div class="navigation-buttons mt-4 text-center">
+                                <button id="prev-button" class="btn btn-secondary">Previous</button>
+                                <button id="next-button" class="btn btn-primary">Next</button>
+                                <button id="submit-button" class="btn btn-success">Submit Quiz</button>
+                            </div>
+                            
+                            <div id="quiz-results" class="mt-4">
+                                <!-- Quiz results will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topic-Specific Quizzes -->
+                    <div class="tab-pane fade" id="topics" role="tabpanel" aria-labelledby="topics-tab">
+                        <h2 class="card-title h4 mb-4">Topic-Specific Quizzes</h2>
+                        <p>Select a topic from the dropdown below to test your knowledge in that specific area. You can check your answer for each question individually.</p>
+                        
+                        <div class="mb-4">
+                            <label for="topic-selector" class="form-label fw-bold">Select a Topic:</label>
+                            <select id="topic-selector" class="form-select form-select-lg">
+                                <option value="">-- Choose a topic --</option>
+                                <option value="operations_strategy">Chapter 1: Operations Strategy</option>
+                                <option value="game_theory">Chapter 2: Game Theory</option>
+                                <option value="demand_forecasting">Chapter 3: Demand Forecasting</option>
+                                <option value="service_operations">Chapter 4: Service Operations</option>
+                                <option value="process_design">Chapter 5: Process Design & Layout</option>
+                                <option value="process_flow">Chapter 6: Process Flow Analysis</option>
+                                <option value="inventory_management">Chapter 7: Inventory Management</option>
+                                <option value="project_management">Chapter 8: Project Management</option>
+                            </select>
+                        </div>
+                        
+                        <div id="topic-quiz-container" class="quiz-container" style="display: none;">
+                            <div id="topic-quiz-content">
+                                <!-- Topic-specific quiz questions will be displayed here -->
+                            </div>
+                            
+                            <div id="topic-quiz-summary" class="mt-4">
+                                <!-- Quiz summary will be displayed here -->
+                            </div>
+                        </div>
+                        
+                        <div id="topic-quiz-placeholder" class="text-center text-muted py-5">
+                            <i class="fas fa-arrow-up fa-3x mb-3"></i>
+                            <p class="lead">Select a topic from the dropdown above to begin your quiz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Quiz Guidelines</h2>
+                <ul>
+                    <li>Each quiz contains multiple-choice questions to test your understanding of key concepts.</li>
+                    <li>Read each question carefully before selecting your answer.</li>
+                    <li>After submitting your answers, you'll receive immediate feedback on your performance.</li>
+                    <li>For questions you answer incorrectly, review the provided explanations to improve your understanding.</li>
+                    <li>You can retake quizzes as many times as you like to reinforce your learning.</li>
+                </ul>
+                
+                <div class="alert alert-info mt-3">
+                    <strong>Study Tip:</strong> Use these quizzes as a diagnostic tool to identify areas where you may need additional review. Focus your study efforts on topics where your quiz performance indicates gaps in understanding.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

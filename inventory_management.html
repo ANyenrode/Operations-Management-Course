@@ -1,0 +1,454 @@
+{% extends 'layout.html' %}
+
+{% block title %}Inventory Management - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="mb-4">Inventory Management</h1>
+        <p class="lead">
+            Inventory management is the process of ordering, storing, and using a company's inventory efficiently.
+            It involves balancing the costs of inventory with the benefits of inventory availability.
+        </p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">Inventory Fundamentals</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Why Hold Inventory?</h3>
+                <p>
+                    Inventory serves several important functions in operations management. Understanding the benefits and costs
+                    of holding inventory is essential for making optimal inventory decisions.
+                </p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h4><i class="fas fa-plus-circle text-success me-2"></i>Benefits of Holding Inventory</h4>
+                        <ul>
+                            <li><strong>Economies of scale:</strong> Bulk purchasing lowers unit costs</li>
+                            <li><strong>Reduced lead times:</strong> Quick response to customer demands</li>
+                            <li><strong>Improved customer service:</strong> Higher product availability</li>
+                            <li><strong>Hedging against price increases:</strong> Protection from future price volatility</li>
+                            <li><strong>Smoother production:</strong> Buffer against supply and demand variations</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h4><i class="fas fa-minus-circle text-danger me-2"></i>Costs of Holding Inventory</h4>
+                        <ul>
+                            <li><strong>Working capital costs:</strong> Money tied up in inventory</li>
+                            <li><strong>Stock-out costs:</strong> Lost sales and customer goodwill</li>
+                            <li><strong>Storage costs:</strong> Warehousing, handling, insurance</li>
+                            <li><strong>Obsolescence costs:</strong> Risk of items becoming outdated</li>
+                            <li><strong>Ordering costs:</strong> Administrative costs of placing orders</li>
+                            <li><strong>Holding costs:</strong> Typically 20-30% of inventory value per year</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Inventory Review Systems</h3>
+                <p>
+                    Inventory review systems determine when and how much inventory to order.
+                    The two primary systems are periodic review and continuous review.
+                </p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h4 class="mb-0">Periodic Review (R, S)</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>How it works:</strong> Inventory is checked at fixed time intervals (R) and ordered up to a target level (S)</p>
+                                <p><strong>Characteristics:</strong></p>
+                                <ul>
+                                    <li>Variable lot sizes</li>
+                                    <li>Fixed review periods</li>
+                                    <li>Simpler to administer (physical count at regular intervals)</li>
+                                    <li>Requires higher safety stock due to variable order sizes</li>
+                                </ul>
+                                <p><strong>Suitable for:</strong> Items with stable demand, low value, or grouped ordering</p>
+                                <div class="text-center mt-3">
+                                    <i class="fas fa-calendar-check fa-3x text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h4 class="mb-0">Continuous Review (r, Q)</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>How it works:</strong> When inventory level falls to reorder point (r), a fixed quantity (Q) is ordered</p>
+                                <p><strong>Characteristics:</strong></p>
+                                <ul>
+                                    <li>Fixed lot sizes</li>
+                                    <li>Variable time between orders</li>
+                                    <li>Typically requires computer system tracking</li>
+                                    <li>Lower safety stock required</li>
+                                </ul>
+                                <p><strong>Suitable for:</strong> High-value items, critical components, items with erratic demand</p>
+                                <div class="text-center mt-3">
+                                    <i class="fas fa-chart-line fa-3x text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">Economic Order Quantity (EOQ)</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>The EOQ Model</h3>
+                <p>
+                    The Economic Order Quantity (EOQ) model determines the optimal order quantity that minimizes total inventory costs,
+                    including both ordering and holding costs.
+                </p>
+                
+                <div class="key-point">
+                    <p><strong>Key Assumptions of the EOQ Model:</strong></p>
+                    <ul>
+                        <li>Demand is known and constant</li>
+                        <li>Lead time is known and constant</li>
+                        <li>Receipt of inventory is instantaneous</li>
+                        <li>No quantity discounts</li>
+                        <li>The only variable costs are ordering and holding costs</li>
+                    </ul>
+                </div>
+                
+                <h4 class="mt-4">EOQ Formula</h4>
+                <div class="formula">
+                    Q* = √(2DS/H)
+                </div>
+                <p>Where:</p>
+                <ul>
+                    <li>Q* = Optimal order quantity (EOQ)</li>
+                    <li>D = Annual demand</li>
+                    <li>S = Ordering cost per order</li>
+                    <li>H = Holding cost per unit per year</li>
+                </ul>
+                
+                <h4 class="mt-4">Total Annual Inventory Cost</h4>
+                <div class="formula">
+                    TC(Q) = S(D/Q) + H(Q/2) + CD
+                </div>
+                <p>Where:</p>
+                <ul>
+                    <li>TC = Total annual inventory cost</li>
+                    <li>S(D/Q) = Annual ordering cost</li>
+                    <li>H(Q/2) = Annual holding cost</li>
+                    <li>CD = Annual purchasing cost (C = unit cost, D = annual demand)</li>
+                </ul>
+                
+                <div class="interactive-element mt-4">
+                    <h4>EOQ Example Calculation</h4>
+                    <p>A retailer sells 10,000 units of a product annually. The ordering cost is $50 per order, and the holding cost is $4 per unit per year.</p>
+                    
+                    <p><strong>Step 1:</strong> Apply the EOQ formula</p>
+                    <div class="formula">
+                        Q* = √(2 × 10,000 × $50 / $4) = √(1,000,000 / 4) = √250,000 = 500 units
+                    </div>
+                    
+                    <p><strong>Step 2:</strong> Calculate the number of orders per year</p>
+                    <div class="formula">
+                        Number of orders = D / Q* = 10,000 / 500 = 20 orders per year
+                    </div>
+                    
+                    <p><strong>Step 3:</strong> Calculate the total annual inventory cost</p>
+                    <div class="formula">
+                        Annual ordering cost = S(D/Q) = $50 × (10,000/500) = $50 × 20 = $1,000
+                        <br>
+                        Annual holding cost = H(Q/2) = $4 × (500/2) = $4 × 250 = $1,000
+                        <br>
+                        Total cost (excluding purchase cost) = $1,000 + $1,000 = $2,000
+                    </div>
+                    
+                    <p>
+                        <strong>Note:</strong> When using the EOQ formula, the annual ordering cost equals the annual holding cost,
+                        which serves as a good check for your calculations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">Reorder Point & Safety Stock</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Reorder Point (ROP)</h3>
+                <p>
+                    The reorder point determines when to place an order based on the expected demand during lead time
+                    and safety stock requirements.
+                </p>
+                
+                <h4 class="mt-3">Constant Demand and Lead Time</h4>
+                <div class="formula">
+                    ROP = L × d
+                </div>
+                <p>Where:</p>
+                <ul>
+                    <li>ROP = Reorder point</li>
+                    <li>L = Lead time (constant)</li>
+                    <li>d = Average daily demand (constant)</li>
+                </ul>
+                
+                <h4 class="mt-4">Variable Demand or Lead Time</h4>
+                <div class="formula">
+                    ROP = Expected demand during lead time + Safety stock
+                </div>
+                <p>
+                    When demand or lead time varies, safety stock is added to protect against stockouts during lead time.
+                </p>
+                
+                <h3 class="mt-5">Safety Stock</h3>
+                <p>
+                    Safety stock is extra inventory held to mitigate the risk of stockouts due to uncertainties in demand or supply.
+                </p>
+                
+                <div class="key-point">
+                    <p><strong>Factors Affecting Safety Stock Levels:</strong></p>
+                    <ul>
+                        <li>Variability in demand</li>
+                        <li>Variability in lead time</li>
+                        <li>Desired service level</li>
+                        <li>Cost of stockouts</li>
+                        <li>Cost of holding inventory</li>
+                    </ul>
+                </div>
+                
+                <h4 class="mt-4">Safety Stock Formula (Based on Service Level)</h4>
+                <div class="formula">
+                    Safety Stock = z × σ<sub>L</sub>
+                </div>
+                <p>Where:</p>
+                <ul>
+                    <li>z = Standard normal deviate for desired service level</li>
+                    <li>σ<sub>L</sub> = Standard deviation of demand during lead time</li>
+                </ul>
+                
+                <div class="mt-4">
+                    <p><strong>Common z-values for service levels:</strong></p>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Service Level</th>
+                                <th>z-value</th>
+                                <th>Stockout Probability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>90%</td>
+                                <td>1.28</td>
+                                <td>10%</td>
+                            </tr>
+                            <tr>
+                                <td>95%</td>
+                                <td>1.65</td>
+                                <td>5%</td>
+                            </tr>
+                            <tr>
+                                <td>98%</td>
+                                <td>2.05</td>
+                                <td>2%</td>
+                            </tr>
+                            <tr>
+                                <td>99%</td>
+                                <td>2.33</td>
+                                <td>1%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="interactive-element mt-4">
+                    <h4>Safety Stock Example</h4>
+                    <p>
+                        A company experiences an average daily demand of 25 units with a standard deviation of 5 units.
+                        The lead time is 10 days. The desired service level is 95% (z = 1.65).
+                    </p>
+                    
+                    <p><strong>Step 1:</strong> Calculate standard deviation of demand during lead time</p>
+                    <div class="formula">
+                        σ<sub>L</sub> = σ<sub>d</sub> × √L = 5 × √10 = 5 × 3.16 = 15.8 units
+                    </div>
+                    
+                    <p><strong>Step 2:</strong> Calculate safety stock</p>
+                    <div class="formula">
+                        Safety Stock = z × σ<sub>L</sub> = 1.65 × 15.8 = 26.1 ≈ 26 units
+                    </div>
+                    
+                    <p><strong>Step 3:</strong> Calculate reorder point</p>
+                    <div class="formula">
+                        Expected demand during lead time = d × L = 25 × 10 = 250 units
+                        <br>
+                        ROP = 250 + 26 = 276 units
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">The Newsvendor Problem</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Single-Period Inventory Model</h3>
+                <p>
+                    The Newsvendor problem deals with determining the optimal stocking level for perishable items
+                    or products with a single selling period, when demand is uncertain.
+                </p>
+                
+                <div class="key-point">
+                    <p><strong>Characteristics of the Newsvendor Problem:</strong></p>
+                    <ul>
+                        <li>Single period (no leftover inventory can be carried to the next period)</li>
+                        <li>Uncertain demand</li>
+                        <li>Order must be placed before demand is known</li>
+                        <li>Trade-off between understocking (lost sales) and overstocking (excess inventory)</li>
+                    </ul>
+                </div>
+                
+                <h4 class="mt-4">Key Costs in the Newsvendor Problem</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">Underage Cost (C<sub>u</sub>)</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>The cost of not having enough inventory to meet demand (opportunity cost of lost sales)</p>
+                                <div class="formula">
+                                    C<sub>u</sub> = p - c
+                                </div>
+                                <p>Where:</p>
+                                <ul>
+                                    <li>p = Selling price</li>
+                                    <li>c = Unit cost</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Overage Cost (C<sub>o</sub>)</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>The cost of having excess inventory after demand is realized</p>
+                                <div class="formula">
+                                    C<sub>o</sub> = c - s
+                                </div>
+                                <p>Where:</p>
+                                <ul>
+                                    <li>c = Unit cost</li>
+                                    <li>s = Salvage value (what you can sell excess units for)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 class="mt-5">Optimal Order Quantity</h4>
+                <p>
+                    The optimal order quantity (Q*) is determined by the criticality ratio, which balances
+                    the cost of understocking against the total cost of both under and overstocking.
+                </p>
+                
+                <div class="formula">
+                    Criticality Ratio (CR) = C<sub>u</sub> / (C<sub>o</sub> + C<sub>u</sub>)
+                </div>
+                
+                <p>
+                    The optimal order quantity is the quantity at which:
+                    <br>
+                    P(Demand ≤ Q*) = CR
+                </p>
+                <p>
+                    In other words, the probability that demand is less than or equal to the order quantity
+                    should equal the criticality ratio.
+                </p>
+                
+                <div class="interactive-element mt-4">
+                    <h4>Newsvendor Example</h4>
+                    <p>
+                        A newsvendor sells newspapers for $1.00 each, purchasing them for $0.50 each.
+                        Unsold newspapers have no salvage value. Daily demand follows a normal distribution
+                        with mean (μ) = 100 newspapers and standard deviation (σ) = 20 newspapers.
+                    </p>
+                    
+                    <p><strong>Step 1:</strong> Calculate underage and overage costs</p>
+                    <div class="formula">
+                        C<sub>u</sub> = p - c = $1.00 - $0.50 = $0.50
+                        <br>
+                        C<sub>o</sub> = c - s = $0.50 - $0.00 = $0.50
+                    </div>
+                    
+                    <p><strong>Step 2:</strong> Calculate the criticality ratio</p>
+                    <div class="formula">
+                        CR = C<sub>u</sub> / (C<sub>o</sub> + C<sub>u</sub>) = $0.50 / ($0.50 + $0.50) = 0.5
+                    </div>
+                    
+                    <p><strong>Step 3:</strong> Determine the optimal order quantity</p>
+                    <p>
+                        For a normal distribution with CR = 0.5, the optimal order quantity corresponds to
+                        the 50th percentile (median) of the demand distribution, which equals the mean.
+                    </p>
+                    <div class="formula">
+                        Q* = μ = 100 newspapers
+                    </div>
+                    
+                    <p>
+                        <strong>Note:</strong> If the CR had been 0.75, we would need to find the 75th percentile
+                        of the normal distribution, which would be: Q* = μ + z × σ = 100 + 0.67 × 20 = 113 newspapers
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 mb-5">
+    <div class="col-lg-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3>Summary: Key Takeaways</h3>
+                <ul>
+                    <li>Inventory management balances the benefits of holding inventory against its costs</li>
+                    <li>EOQ model determines the optimal order quantity that minimizes total inventory costs</li>
+                    <li>Reorder point (ROP) indicates when to place an order based on lead time and demand</li>
+                    <li>Safety stock protects against uncertainties in demand and lead time</li>
+                    <li>The Newsvendor problem helps determine optimal inventory levels for perishable items</li>
+                </ul>
+                
+                <div class="mt-4">
+                    <a href="/calculators" class="btn btn-primary">Try Inventory Calculators</a>
+                    <a href="/quiz" class="btn btn-outline-primary ms-2">Test Your Knowledge</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

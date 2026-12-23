@@ -1,0 +1,583 @@
+{% extends 'layout.html' %}
+
+{% block title %}Project Management - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="mb-4">Project Management</h1>
+        <p class="lead">
+            Project management involves planning, organizing, and managing resources to successfully complete specific project goals and objectives.
+            In operations management, projects often include introducing new products, implementing process improvements, or upgrading facilities.
+        </p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">Project Planning and Scheduling</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Project Scheduling Fundamentals</h3>
+                <p>
+                    Project scheduling is a critical component of project management, helping teams plan activities,
+                    allocate resources, and determine project timelines.
+                </p>
+                
+                <div class="key-point">
+                    <p><strong>Key Terms in Project Scheduling:</strong></p>
+                    <ul>
+                        <li><strong>Activity:</strong> A task that consumes time and resources</li>
+                        <li><strong>Event:</strong> A milestone marking the start or completion of one or more activities</li>
+                        <li><strong>Precedence relationship:</strong> Defines the sequence of activities</li>
+                        <li><strong>Critical path:</strong> The sequence of activities that determines the minimum project duration</li>
+                    </ul>
+                </div>
+                
+                <h4 class="mt-4">Network Diagrams</h4>
+                <p>
+                    Network diagrams visualize project activities and their relationships, helping identify
+                    the sequence and dependencies among tasks.
+                </p>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Activity-on-Node (AON)</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Activities are represented as nodes (boxes), and arrows show dependencies.</p>
+                                <div class="text-center">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Critical_path_example.svg/300px-Critical_path_example.svg.png" alt="Activity-on-Node Diagram" class="img-fluid">
+                                    <p class="small text-muted mt-2">Example of an AON diagram with activities as nodes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Activity-on-Arrow (AOA)</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Activities are represented as arrows, and nodes represent events.</p>
+                                <div class="text-center">
+                                    <i class="fas fa-project-diagram fa-5x text-primary my-4"></i>
+                                    <p class="small text-muted">Example of an AOA diagram with activities as arrows</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Activity Scheduling Terms</h3>
+                <p>
+                    Understanding the timing of activities is crucial for effective project management.
+                    Several key terms help describe the timing constraints of activities.
+                </p>
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Term</th>
+                                <th>Abbreviation</th>
+                                <th>Definition</th>
+                                <th>Formula</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Early Start</td>
+                                <td>ES</td>
+                                <td>The earliest time an activity can begin</td>
+                                <td>ES = Max(EF of all predecessor activities)</td>
+                            </tr>
+                            <tr>
+                                <td>Early Finish</td>
+                                <td>EF</td>
+                                <td>The earliest time an activity can be completed</td>
+                                <td>EF = ES + Duration</td>
+                            </tr>
+                            <tr>
+                                <td>Late Start</td>
+                                <td>LS</td>
+                                <td>The latest time an activity can begin without delaying the project</td>
+                                <td>LS = LF - Duration</td>
+                            </tr>
+                            <tr>
+                                <td>Late Finish</td>
+                                <td>LF</td>
+                                <td>The latest time an activity can be completed without delaying the project</td>
+                                <td>LF = Min(LS of all successor activities)</td>
+                            </tr>
+                            <tr>
+                                <td>Slack (Float)</td>
+                                <td>S</td>
+                                <td>The amount of time an activity can be delayed without delaying the project</td>
+                                <td>S = LS - ES or S = LF - EF</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="key-point mt-4">
+                    <p><strong>Forward Pass:</strong> Calculate ES and EF by moving forward through the network</p>
+                    <p><strong>Backward Pass:</strong> Calculate LF and LS by moving backward through the network</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">Critical Path Method (CPM)</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Understanding the Critical Path</h3>
+                <p>
+                    The Critical Path Method (CPM) is a technique used to identify the sequence of activities
+                    that determines the minimum duration of a project. Activities on the critical path have zero float time.
+                </p>
+                
+                <div class="key-point">
+                    <p><strong>Characteristics of the Critical Path:</strong></p>
+                    <ul>
+                        <li>Determines the total project duration</li>
+                        <li>Activities on the critical path have zero slack (float)</li>
+                        <li>Delay in any critical activity will delay the entire project</li>
+                        <li>A project can have multiple critical paths</li>
+                        <li>The critical path can change during the project</li>
+                    </ul>
+                </div>
+                
+                <div class="interactive-element mt-4">
+                    <h4>Critical Path Example</h4>
+                    <p>Consider a project with the following activities:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Activity</th>
+                                    <th>Duration (days)</th>
+                                    <th>Predecessors</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>A</td>
+                                    <td>4</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>B</td>
+                                    <td>6</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>C</td>
+                                    <td>5</td>
+                                    <td>A</td>
+                                </tr>
+                                <tr>
+                                    <td>D</td>
+                                    <td>3</td>
+                                    <td>A</td>
+                                </tr>
+                                <tr>
+                                    <td>E</td>
+                                    <td>4</td>
+                                    <td>B</td>
+                                </tr>
+                                <tr>
+                                    <td>F</td>
+                                    <td>7</td>
+                                    <td>C, E</td>
+                                </tr>
+                                <tr>
+                                    <td>G</td>
+                                    <td>2</td>
+                                    <td>D, E</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p class="mt-3"><strong>After performing forward and backward passes:</strong></p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Activity</th>
+                                    <th>Duration</th>
+                                    <th>ES</th>
+                                    <th>EF</th>
+                                    <th>LS</th>
+                                    <th>LF</th>
+                                    <th>Slack</th>
+                                    <th>Critical?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-danger">
+                                    <td>A</td>
+                                    <td>4</td>
+                                    <td>0</td>
+                                    <td>4</td>
+                                    <td>0</td>
+                                    <td>4</td>
+                                    <td>0</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>B</td>
+                                    <td>6</td>
+                                    <td>0</td>
+                                    <td>6</td>
+                                    <td>1</td>
+                                    <td>7</td>
+                                    <td>1</td>
+                                    <td>No</td>
+                                </tr>
+                                <tr class="table-danger">
+                                    <td>C</td>
+                                    <td>5</td>
+                                    <td>4</td>
+                                    <td>9</td>
+                                    <td>4</td>
+                                    <td>9</td>
+                                    <td>0</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>D</td>
+                                    <td>3</td>
+                                    <td>4</td>
+                                    <td>7</td>
+                                    <td>8</td>
+                                    <td>11</td>
+                                    <td>4</td>
+                                    <td>No</td>
+                                </tr>
+                                <tr>
+                                    <td>E</td>
+                                    <td>4</td>
+                                    <td>6</td>
+                                    <td>10</td>
+                                    <td>7</td>
+                                    <td>11</td>
+                                    <td>1</td>
+                                    <td>No</td>
+                                </tr>
+                                <tr class="table-danger">
+                                    <td>F</td>
+                                    <td>7</td>
+                                    <td>10</td>
+                                    <td>17</td>
+                                    <td>10</td>
+                                    <td>17</td>
+                                    <td>0</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>G</td>
+                                    <td>2</td>
+                                    <td>10</td>
+                                    <td>12</td>
+                                    <td>15</td>
+                                    <td>17</td>
+                                    <td>5</td>
+                                    <td>No</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p class="mt-3">
+                        <strong>Critical Path:</strong> A → C → F with a project duration of 17 days.
+                        Any delay in activities A, C, or F will result in a delay to the entire project.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">Project Crashing</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Accelerating Project Completion</h3>
+                <p>
+                    Project crashing is the process of reducing project duration by adding resources
+                    to critical activities, usually at an additional cost.
+                </p>
+                
+                <div class="key-point">
+                    <p><strong>Key Principles of Project Crashing:</strong></p>
+                    <ul>
+                        <li>Focus on activities on the critical path</li>
+                        <li>Consider the crash cost per unit time for each activity</li>
+                        <li>Crash the activities with the lowest cost per unit time first</li>
+                        <li>Monitor for changes in the critical path after crashing</li>
+                        <li>Continue until the desired duration is achieved or further crashing is not cost-effective</li>
+                    </ul>
+                </div>
+                
+                <h4 class="mt-4">Crash Cost Analysis</h4>
+                <p>
+                    Crash cost analysis helps determine the most cost-effective way to reduce project duration.
+                </p>
+                
+                <div class="table-responsive mt-3">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Normal Duration</th>
+                                <th>Normal Cost</th>
+                                <th>Crash Duration</th>
+                                <th>Crash Cost</th>
+                                <th>Max. Time Reduction</th>
+                                <th>Cost Slope ($/day)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>A</td>
+                                <td>10 days</td>
+                                <td>$5,000</td>
+                                <td>7 days</td>
+                                <td>$8,000</td>
+                                <td>3 days</td>
+                                <td>$1,000</td>
+                            </tr>
+                            <tr>
+                                <td>B</td>
+                                <td>12 days</td>
+                                <td>$6,000</td>
+                                <td>8 days</td>
+                                <td>$10,000</td>
+                                <td>4 days</td>
+                                <td>$1,000</td>
+                            </tr>
+                            <tr>
+                                <td>C</td>
+                                <td>8 days</td>
+                                <td>$4,000</td>
+                                <td>5 days</td>
+                                <td>$5,500</td>
+                                <td>3 days</td>
+                                <td>$500</td>
+                            </tr>
+                            <tr>
+                                <td>D</td>
+                                <td>14 days</td>
+                                <td>$7,000</td>
+                                <td>10 days</td>
+                                <td>$15,000</td>
+                                <td>4 days</td>
+                                <td>$2,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="interactive-element mt-4">
+                    <h4>Project Crashing Example</h4>
+                    <p>
+                        Assume activities A, C, and D are on the critical path, with a total project duration of 32 days.
+                        Management wants to reduce the project duration to 27 days.
+                    </p>
+                    
+                    <p><strong>Step 1:</strong> Identify the activities on the critical path (A, C, D)</p>
+                    
+                    <p><strong>Step 2:</strong> Calculate the cost slope for each activity on the critical path</p>
+                    <ul>
+                        <li>Cost Slope A = ($8,000 - $5,000) / (10 - 7) = $1,000 per day</li>
+                        <li>Cost Slope C = ($5,500 - $4,000) / (8 - 5) = $500 per day</li>
+                        <li>Cost Slope D = ($15,000 - $7,000) / (14 - 10) = $2,000 per day</li>
+                    </ul>
+                    
+                    <p><strong>Step 3:</strong> Crash the activities in order of lowest cost slope</p>
+                    <ol>
+                        <li>Crash activity C by 3 days at a cost of $1,500</li>
+                        <li>Crash activity A by 2 days at a cost of $2,000</li>
+                    </ol>
+                    
+                    <p><strong>Step 4:</strong> Recalculate project duration</p>
+                    <p>
+                        Original Duration = 32 days
+                        <br>
+                        Reduction from C = 3 days
+                        <br>
+                        Reduction from A = 2 days
+                        <br>
+                        New Duration = 32 - 3 - 2 = 27 days
+                    </p>
+                    
+                    <p><strong>Step 5:</strong> Calculate total crashing cost</p>
+                    <p>
+                        Cost from crashing C = $1,500
+                        <br>
+                        Cost from crashing A = $2,000
+                        <br>
+                        Total Crashing Cost = $3,500
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">PERT Analysis</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Program Evaluation and Review Technique</h3>
+                <p>
+                    PERT (Program Evaluation and Review Technique) deals with uncertain activity durations
+                    by using probabilistic time estimates instead of deterministic ones.
+                </p>
+                
+                <div class="key-point">
+                    <p><strong>Three Time Estimates in PERT:</strong></p>
+                    <ul>
+                        <li><strong>Optimistic time (a):</strong> The minimum possible time (1% probability)</li>
+                        <li><strong>Most likely time (m):</strong> The modal (most frequent) completion time</li>
+                        <li><strong>Pessimistic time (b):</strong> The maximum possible time (99% probability)</li>
+                    </ul>
+                </div>
+                
+                <h4 class="mt-4">PERT Calculations</h4>
+                
+                <div class="formula">
+                    Expected time (te) = (a + 4m + b) / 6
+                </div>
+                
+                <div class="formula">
+                    Variance (σ²) = [(b - a) / 6]²
+                </div>
+                
+                <p>
+                    PERT assumes that activity durations follow a beta distribution, which allows for asymmetry
+                    in the time estimates.
+                </p>
+                
+                <div class="interactive-element mt-4">
+                    <h4>PERT Example</h4>
+                    <p>Consider a project with the following activities and time estimates (in weeks):</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Activity</th>
+                                    <th>Optimistic (a)</th>
+                                    <th>Most Likely (m)</th>
+                                    <th>Pessimistic (b)</th>
+                                    <th>Expected (te)</th>
+                                    <th>Variance (σ²)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>A</td>
+                                    <td>1</td>
+                                    <td>2</td>
+                                    <td>3</td>
+                                    <td>(1 + 4×2 + 3)/6 = 2</td>
+                                    <td>[(3-1)/6]² = 0.11</td>
+                                </tr>
+                                <tr>
+                                    <td>B</td>
+                                    <td>3</td>
+                                    <td>4</td>
+                                    <td>11</td>
+                                    <td>(3 + 4×4 + 11)/6 = 5</td>
+                                    <td>[(11-3)/6]² = 1.78</td>
+                                </tr>
+                                <tr>
+                                    <td>C</td>
+                                    <td>2</td>
+                                    <td>5</td>
+                                    <td>8</td>
+                                    <td>(2 + 4×5 + 8)/6 = 5</td>
+                                    <td>[(8-2)/6]² = 1.00</td>
+                                </tr>
+                                <tr>
+                                    <td>D</td>
+                                    <td>4</td>
+                                    <td>6</td>
+                                    <td>8</td>
+                                    <td>(4 + 4×6 + 8)/6 = 6</td>
+                                    <td>[(8-4)/6]² = 0.44</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p class="mt-3"><strong>Project Probability Analysis:</strong></p>
+                    <p>
+                        Assuming the critical path consists of activities A, B, and D, the expected project duration is:
+                        <br>
+                        Project Duration = 2 + 5 + 6 = 13 weeks
+                    </p>
+                    
+                    <p>
+                        Project variance is the sum of variances along the critical path:
+                        <br>
+                        Project Variance = 0.11 + 1.78 + 0.44 = 2.33
+                        <br>
+                        Project Standard Deviation = √2.33 = 1.53 weeks
+                    </p>
+                    
+                    <p>
+                        <strong>Probability of completing the project in 15 weeks:</strong>
+                        <br>
+                        Z = (15 - 13) / 1.53 = 1.31
+                        <br>
+                        Probability = 90.5% (using standard normal table)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 mb-5">
+    <div class="col-lg-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3>Summary: Key Takeaways</h3>
+                <ul>
+                    <li>The Critical Path Method (CPM) identifies the sequence of activities that determines project duration</li>
+                    <li>Activities on the critical path have zero slack and directly impact project completion time</li>
+                    <li>Project crashing reduces project duration by adding resources to critical activities at additional cost</li>
+                    <li>PERT accounts for uncertainty in activity durations using three time estimates</li>
+                    <li>Effective project management requires balancing time, cost, and scope constraints</li>
+                </ul>
+                
+                <div class="mt-4">
+                    <a href="/calculators" class="btn btn-primary">Try Project Management Calculators</a>
+                    <a href="/quiz" class="btn btn-outline-primary ms-2">Test Your Knowledge</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

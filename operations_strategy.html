@@ -1,0 +1,296 @@
+{% extends 'layout.html' %}
+
+{% block title %}Operations Strategy - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Operations Strategy</li>
+            </ol>
+        </nav>
+        <h1 class="section-header">Operations Strategy</h1>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Introduction to Operations Strategy</h2>
+                <p class="card-text">Operations strategy is the foundation that guides how an organization designs, manages, and improves its operational systems. It represents a pattern of decisions that shape the long-term capabilities of any operation and their contribution to the overall strategy, through the reconciliation of market requirements with operations resources.</p>
+                
+                <div class="key-point my-4">
+                    <h5>Key Concept:</h5>
+                    <p>Operations Management is the set of activities that creates value in the form of goods and services by transforming inputs into outputs. Operations is the part of a business organization that is responsible for producing what customers want.</p>
+                </div>
+                
+                <p>Operations strategy involves decisions about:</p>
+                <ul>
+                    <li>How the operation will support the organization's competitive strategy</li>
+                    <li>What performance objectives the operation should prioritize</li>
+                    <li>What resources and capabilities the operation needs to develop</li>
+                    <li>How the operation positions itself in the supply network</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Supply Chain Management</h2>
+                <p class="card-text">A supply chain is a global network of organizations and activities involved in the design of goods/services, transformation of inputs into outputs, consuming products/services, and disposal of merchandise/services.</p>
+                
+                <div class="row mt-4 mb-4">
+                    <div class="col-md-8">
+                        <h5>Key Components of Supply Chains:</h5>
+                        <ul>
+                            <li><strong>Upstream flows:</strong> Return flows from customer to supplier (recycling, waste, repairs, empty packaging)</li>
+                            <li><strong>Downstream flows:</strong> Flows from supplier to customer</li>
+                            <li><strong>Tier suppliers:</strong> Categorization of suppliers based on their position in the supply chain (first-tier, second-tier, etc.)</li>
+                        </ul>
+                        
+                        <p class="mt-3">Modern supply chain management requires coordination and integration across multiple organizations. This includes:</p>
+                        <ul>
+                            <li>Information sharing and transparency</li>
+                            <li>Collaborative planning and forecasting</li>
+                            <li>Risk management and resilience</li>
+                            <li>Sustainability and ethical considerations</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">Goods vs. Services</h6>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Goods</th>
+                                            <th>Services</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Tangible</td>
+                                            <td>Intangible</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Can be inventoried</td>
+                                            <td>Cannot be inventoried</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Production separate from consumption</td>
+                                            <td>Simultaneous production and consumption</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Low customer interaction</td>
+                                            <td>High customer interaction</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="supply-chain-viz" class="interactive-element">
+                    <h5 class="mb-3">Supply Chain Visualization</h5>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="d-flex justify-content-between align-items-center border rounded p-3">
+                                <div class="text-center">
+                                    <i class="fas fa-industry fa-2x mb-2 text-primary"></i>
+                                    <div>Suppliers</div>
+                                </div>
+                                <i class="fas fa-arrow-right text-muted"></i>
+                                <div class="text-center">
+                                    <i class="fas fa-warehouse fa-2x mb-2 text-primary"></i>
+                                    <div>Manufacturing</div>
+                                </div>
+                                <i class="fas fa-arrow-right text-muted"></i>
+                                <div class="text-center">
+                                    <i class="fas fa-truck fa-2x mb-2 text-primary"></i>
+                                    <div>Distribution</div>
+                                </div>
+                                <i class="fas fa-arrow-right text-muted"></i>
+                                <div class="text-center">
+                                    <i class="fas fa-store fa-2x mb-2 text-primary"></i>
+                                    <div>Retail</div>
+                                </div>
+                                <i class="fas fa-arrow-right text-muted"></i>
+                                <div class="text-center">
+                                    <i class="fas fa-users fa-2x mb-2 text-primary"></i>
+                                    <div>Customers</div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2">
+                                <i class="fas fa-arrow-up text-muted"></i>
+                                <span class="mx-2">Return Flows</span>
+                                <i class="fas fa-recycle text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Decision Phases and Planning Levels</h2>
+                <p class="card-text">Operations decisions occur at different time horizons and organizational levels. Understanding these levels helps in aligning day-to-day decisions with long-term strategy.</p>
+                
+                <div class="table-responsive mt-4">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Planning Level</th>
+                                <th>Time Horizon</th>
+                                <th>Decision Types</th>
+                                <th>Examples</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Strategic</strong></td>
+                                <td>Long-term (3+ years)</td>
+                                <td>Major, infrequent decisions that shape the direction of the organization</td>
+                                <td>Facility location, technology selection, capacity planning, product/service design</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tactical</strong></td>
+                                <td>Medium-term (3 months to 3 years)</td>
+                                <td>Decisions about resource allocation and planning</td>
+                                <td>Workforce planning, inventory policies, quality management, supplier contracts</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Operational</strong></td>
+                                <td>Short-term (up to 3 months)</td>
+                                <td>Day-to-day decisions about schedule execution</td>
+                                <td>Production scheduling, staff assignment, material handling, daily workflow</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="alert alert-info mt-4" role="alert">
+                    <strong>Note:</strong> Effective operations management requires alignment across all three planning levels to ensure that short-term decisions support the strategic direction of the organization.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Operations Performance Objectives</h2>
+                <p class="card-text">Operations have competitive priorities or performance objectives that guide decision-making. These objectives often involve trade-offs, as improving one may sometimes come at the expense of another.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5>The Five Performance Objectives:</h5>
+                        <ul>
+                            <li><strong>Cost:</strong> Providing goods or services at a price appropriate for the value delivered while still achieving operational profit margins</li>
+                            <li><strong>Quality:</strong> Providing error-free products and services that match customer specifications and expectations</li>
+                            <li><strong>Speed:</strong> Minimizing the time between customer order and delivery or service fulfillment</li>
+                            <li><strong>Dependability:</strong> Keeping delivery promises and ensuring consistent performance</li>
+                            <li><strong>Flexibility:</strong> Ability to change what you do, how quickly you do it, or what you can deliver to customers</li>
+                        </ul>
+                        
+                        <div class="key-point mt-4">
+                            <h5>Triple Bottom Line:</h5>
+                            <p>Beyond traditional performance objectives, the Triple Bottom Line expands business success metrics to include contributions to:</p>
+                            <ul>
+                                <li><strong>Planet:</strong> Environmental health</li>
+                                <li><strong>People:</strong> Social well-being</li>
+                                <li><strong>Profit:</strong> Economic prosperity</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="chart-container">
+                            <canvas id="performance-objectives-chart"></canvas>
+                        </div>
+                        <p class="text-center text-muted small mt-2">Example of polar diagram comparing two companies on the five performance objectives</p>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning mt-4" role="alert">
+                    <strong>Trade-offs:</strong> Operations often face trade-offs between performance objectives. Improving one objective may require sacrificing another. For example, increasing product customization (flexibility) might reduce speed and increase costs. The key is to find the right balance for your competitive strategy.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Case Study: Toyota Production System</h2>
+                <p class="card-text">Toyota's operations strategy has become a benchmark for manufacturing excellence. The Toyota Production System (TPS) exemplifies how operations strategy can create competitive advantage.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5>Key Principles of the Toyota Production System:</h5>
+                        <ul>
+                            <li><strong>Just-in-Time (JIT):</strong> Producing only what is needed, when it is needed, and in the amount needed</li>
+                            <li><strong>Jidoka (Autonomation):</strong> Automation with a human touch - stopping production when problems occur</li>
+                            <li><strong>Continuous Improvement (Kaizen):</strong> A culture of ongoing small improvements involving all employees</li>
+                            <li><strong>Standardized Work:</strong> Establishing best practices and consistent procedures</li>
+                            <li><strong>Heijunka (Production Leveling):</strong> Smoothing production volume and mix</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Results of Toyota's Operations Strategy:</h5>
+                        <ul>
+                            <li>Higher quality through built-in error detection and prevention</li>
+                            <li>Lower costs through waste elimination</li>
+                            <li>Improved flexibility through quick setup changes and standardized processes</li>
+                            <li>Better dependability through stable, consistent processes</li>
+                            <li>Long-term sustainability and organizational learning</li>
+                        </ul>
+                        
+                        <div class="alert alert-success mt-4" role="alert">
+                            <strong>Lessons:</strong> Toyota's success demonstrates how a well-designed operations strategy can simultaneously improve multiple performance objectives. Rather than accepting traditional trade-offs, Toyota found ways to improve quality while reducing costs, increasing speed while maintaining flexibility.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Self-Check Questions</h2>
+                <ol>
+                    <li class="mb-2">What is the difference between upstream and downstream flows in a supply chain?</li>
+                    <li class="mb-2">What are the five key operations performance objectives? Can you give a real-world example of each?</li>
+                    <li class="mb-2">Explain the Triple Bottom Line theory and why it's important for operations managers.</li>
+                    <li class="mb-2">What are the three planning levels in operations management? How do they differ in time horizon and decision scope?</li>
+                    <li class="mb-2">How might an operations manager improve flexibility while maintaining cost efficiency?</li>
+                </ol>
+                <div class="mt-4">
+                    <a href="/quiz" class="btn btn-primary">Take Quiz on Operations Strategy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,327 @@
+{% extends 'layout.html' %}
+
+{% block title %}Game Theory - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Game Theory</li>
+            </ol>
+        </nav>
+        <h1 class="section-header">Game Theory</h1>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Introduction to Game Theory</h2>
+                <p class="card-text">Game Theory is a framework for understanding strategic interactions in competitive environments. It provides tools for analyzing decision-making when the outcomes depend not only on one's own choices but also on the choices made by others.</p>
+                
+                <div class="key-point my-4">
+                    <h5>Key Concept:</h5>
+                    <p>In game theory, players make strategic decisions while considering the potential decisions of other players, all working to maximize their own payoffs.</p>
+                </div>
+                
+                <p>Game theory helps operations managers understand:</p>
+                <ul>
+                    <li>Competitive pricing strategies</li>
+                    <li>Capacity expansion decisions</li>
+                    <li>Supply chain coordination</li>
+                    <li>Negotiations with suppliers and partners</li>
+                    <li>Market entry decisions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Nash Equilibrium</h2>
+                <p class="card-text">The Nash Equilibrium is a central concept in game theory, representing a state where no player can improve their payoff by unilaterally changing their strategy, given the strategies chosen by others.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-7">
+                        <h5>Characteristics of Nash Equilibrium:</h5>
+                        <ul>
+                            <li>Each player's strategy is the best response to the strategies of the other players</li>
+                            <li>Once reached, no player has an incentive to deviate from their chosen strategy</li>
+                            <li>Not all games have a Nash Equilibrium in pure strategies</li>
+                            <li>Some games may have multiple Nash Equilibria</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Finding Nash Equilibrium:</h5>
+                        <ol>
+                            <li>Identify the best response for each player to each possible strategy of the opponent(s)</li>
+                            <li>Look for strategy combinations where each player's strategy is a best response to the other players' strategies</li>
+                            <li>These combinations represent Nash Equilibria</li>
+                        </ol>
+                        
+                        <div class="mt-4">
+                            <h6>Best Response Concept:</h6>
+                            <p>A best response is the strategy that produces the most favorable outcome for a player, given what they believe the other players will do. When all players are playing their best responses to each other, the game is in Nash Equilibrium.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="interactive-element">
+                            <h5 class="mb-3">Interactive Example: Prisoner's Dilemma</h5>
+                            <canvas id="prisoners-dilemma-chart" width="350" height="350"></canvas>
+                            <div class="mt-3">
+                                <p><strong>Nash Equilibrium Analysis:</strong></p>
+                                <p id="nash-explanation">The Nash Equilibrium in the Prisoner's Dilemma is (Defect, Defect), where both players receive a suboptimal outcome of 2 years in prison each. Although cooperation would lead to a better collective outcome, individual rationality leads both players to defect.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Dominant Strategies</h2>
+                <p class="card-text">A dominant strategy is the best response to all possible strategies of the opponent, independent of what the opponent does. It simplifies decision-making because a rational player will always choose their dominant strategy if one exists.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5>Types of Dominance:</h5>
+                        <ul>
+                            <li><strong>Strictly Dominant Strategy:</strong> A strategy that provides a strictly better payoff than any other strategy, regardless of what other players do</li>
+                            <li><strong>Weakly Dominant Strategy:</strong> A strategy that provides at least as good a payoff as any other strategy and a strictly better payoff against at least one opponent strategy</li>
+                            <li><strong>Dominated Strategy:</strong> A strategy that is never the best response and should be eliminated from consideration</li>
+                        </ul>
+                        
+                        <div class="alert alert-info mt-4" role="alert">
+                            <strong>Strategic Implications:</strong> When a dominant strategy exists, it simplifies decision-making. However, in the Prisoner's Dilemma, following dominant strategies leads to a suboptimal outcome, highlighting the tension between individual rationality and collective benefit.
+                        </div>
+                        
+                        <div class="table-responsive mt-4">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th colspan="2" rowspan="2"></th>
+                                        <th colspan="2" class="text-center">Player B</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-center">Strategy X</th>
+                                        <th class="text-center">Strategy Y</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th rowspan="2" class="align-middle">Player A</th>
+                                        <th class="text-center">Strategy X</th>
+                                        <td class="text-center">A: 5, B: 5</td>
+                                        <td class="text-center">A: 3, B: 7</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-center">Strategy Y</th>
+                                        <td class="text-center">A: 7, B: 3</td>
+                                        <td class="text-center">A: 2, B: 2</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-muted mt-2">Example payoff matrix: In this game, neither player has a dominant strategy. The Nash Equilibrium depends on the best responses of each player.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Competition Models: Cournot and Stackelberg</h2>
+                <p class="card-text">These models provide frameworks for understanding quantity competition, where firms decide on output levels rather than prices. They help operations managers understand optimal production decisions in competitive environments.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5>Cournot Model:</h5>
+                        <ul>
+                            <li>Firms simultaneously decide on output quantities</li>
+                            <li>Each firm assumes the competitor's output remains fixed</li>
+                            <li>Equilibrium is reached when each firm is producing its best response to the other's output</li>
+                            <li>Typically results in output levels between monopoly and perfect competition</li>
+                        </ul>
+                        
+                        <div class="formula">
+                            <strong>Cournot Best Response Function:</strong><br>
+                            q<sub>i</sub>* = (a - c - Σq<sub>j</sub>)/2
+                        </div>
+                        
+                        <p>Where:</p>
+                        <ul>
+                            <li>q<sub>i</sub>* is firm i's optimal quantity</li>
+                            <li>a is the market size parameter</li>
+                            <li>c is the marginal cost</li>
+                            <li>Σq<sub>j</sub> is the sum of all other firms' quantities</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Stackelberg Model:</h5>
+                        <ul>
+                            <li>Sequential game where one firm (the leader) chooses output first</li>
+                            <li>The second firm (the follower) observes the leader's choice and then decides its own output</li>
+                            <li>The leader anticipates the follower's best response and chooses accordingly</li>
+                            <li>First-mover advantage allows the leader to secure a larger market share and profit</li>
+                        </ul>
+                        
+                        <div class="formula">
+                            <strong>Stackelberg Leader's Optimal Quantity:</strong><br>
+                            q<sub>L</sub>* = (a - c)/2
+                        </div>
+                        
+                        <div class="formula">
+                            <strong>Stackelberg Follower's Best Response:</strong><br>
+                            q<sub>F</sub>* = (a - c - q<sub>L</sub>)/2
+                        </div>
+                        
+                        <p>The Stackelberg Model helps explain first-mover advantages in markets and industries.</p>
+                    </div>
+                </div>
+                
+                <div class="alert alert-success mt-4" role="alert">
+                    <strong>Application to Operations Management:</strong> These models help operations managers determine optimal production quantities when competing with other firms. They guide capacity expansion decisions, production planning, and market entry strategies.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Game Theory Applications in Operations Management</h2>
+                
+                <div class="accordion" id="applicationsAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Supply Chain Coordination
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#applicationsAccordion">
+                            <div class="accordion-body">
+                                <p>Game theory helps analyze the complex relationships and negotiations in supply chains:</p>
+                                <ul>
+                                    <li><strong>Supplier-Buyer Negotiations:</strong> Determining optimal order quantities, pricing, and quality levels</li>
+                                    <li><strong>Contracts Design:</strong> Creating incentive-compatible contracts that align the interests of supply chain partners</li>
+                                    <li><strong>Information Sharing:</strong> Understanding when and how much information to share with partners</li>
+                                </ul>
+                                <p>Example: A revenue-sharing contract can transform a competitive relationship into a cooperative one, increasing profits for both manufacturers and retailers.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                Capacity Planning
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#applicationsAccordion">
+                            <div class="accordion-body">
+                                <p>Game theory informs strategic capacity decisions:</p>
+                                <ul>
+                                    <li><strong>Capacity Expansion Timing:</strong> When to add capacity relative to competitors</li>
+                                    <li><strong>Pre-emptive Investment:</strong> Building excess capacity to deter new entrants</li>
+                                    <li><strong>Capacity Sharing:</strong> Deciding when to share capacity with competitors</li>
+                                </ul>
+                                <p>Example: In the semiconductor industry, firms often make large capacity investments ahead of demand to secure market share and deter rivals from expanding.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Service Competition
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#applicationsAccordion">
+                            <div class="accordion-body">
+                                <p>Service providers use game theory to compete on qualities beyond price:</p>
+                                <ul>
+                                    <li><strong>Quality Level:</strong> Determining optimal service quality levels in competitive markets</li>
+                                    <li><strong>Service Guarantees:</strong> Strategic use of service guarantees to signal quality</li>
+                                    <li><strong>Capacity Allocation:</strong> How to allocate limited service capacity among customer segments</li>
+                                </ul>
+                                <p>Example: Airlines strategically allocate seats between full-fare and discount passengers based on competitive dynamics and demand patterns.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Case Study: Price Competition in the Airline Industry</h2>
+                <p class="card-text">The airline industry provides a rich context for applying game theory principles to understand competitive dynamics in operations.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5>Competitive Dynamics:</h5>
+                        <ul>
+                            <li><strong>Capacity Decisions:</strong> Airlines must decide on routes and frequency before knowing exact demand</li>
+                            <li><strong>Price Competition:</strong> Once capacity is fixed, airlines compete on price, leading to potential price wars</li>
+                            <li><strong>Game Theory Insight:</strong> This sequential decision-making (capacity then price) creates a competitive dynamic similar to the Stackelberg model</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Strategic Responses:</h5>
+                        <ul>
+                            <li><strong>Differentiation:</strong> Airlines attempt to differentiate services to avoid pure price competition</li>
+                            <li><strong>Loyalty Programs:</strong> Frequent flyer programs create switching costs that modify the competitive game</li>
+                            <li><strong>Strategic Alliances:</strong> Partnerships change the game structure by creating cooperative elements within a competitive industry</li>
+                        </ul>
+                        
+                        <div class="alert alert-warning mt-4" role="alert">
+                            <strong>Lessons for Operations Managers:</strong> Understanding your competitive environment through game theory can inform better capacity, pricing, and service design decisions. It's essential to anticipate competitors' responses to your strategic moves.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Self-Check Questions</h2>
+                <ol>
+                    <li class="mb-2">What defines a Nash Equilibrium, and why is it important in competitive strategy?</li>
+                    <li class="mb-2">How does the Prisoner's Dilemma illustrate the tension between individual and collective rationality?</li>
+                    <li class="mb-2">What is the difference between the Cournot and Stackelberg models of competition?</li>
+                    <li class="mb-2">How can operations managers use game theory to improve supply chain coordination?</li>
+                    <li class="mb-2">What's the strategic advantage of being a first-mover in the Stackelberg model?</li>
+                </ol>
+                <div class="mt-4">
+                    <a href="/quiz" class="btn btn-primary">Take Quiz on Game Theory</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

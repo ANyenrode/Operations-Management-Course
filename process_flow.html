@@ -1,0 +1,379 @@
+{% extends 'layout.html' %}
+
+{% block title %}Process Flow Analysis - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="mb-4">Process Flow Analysis</h1>
+        <p class="lead">
+            Process flow analysis is a methodology for studying the steps in a process to improve efficiency, reduce waste, and optimize throughput.
+            It's a fundamental component of operations management that helps identify bottlenecks and streamline production.
+        </p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">Key Concepts in Process Flow Analysis</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Throughput Time and Capacity</h3>
+                <p>
+                    Throughput time is the total time required for a unit to move through the entire process, from start to finish.
+                    Capacity refers to the maximum output that a process or station can produce in a given time period.
+                </p>
+                
+                <div class="key-point">
+                    <p><strong>Process Flow Metrics:</strong></p>
+                    <ul>
+                        <li><strong>Resource utilization:</strong> The percentage of time a resource is being used</li>
+                        <li><strong>Resource capacity:</strong> Maximum output capability of a specific resource</li>
+                        <li><strong>Process capacity:</strong> Maximum output capability of the entire process (limited by bottlenecks)</li>
+                        <li><strong>Process throughput time:</strong> Total time for a unit to move through the entire process</li>
+                        <li><strong>Process throughput rate:</strong> Number of units that complete the process per time unit</li>
+                    </ul>
+                </div>
+                
+                <h4 class="mt-4">Calculating Capacity</h4>
+                <div class="formula">
+                    Capacity = Number of Operations / Processing Time
+                </div>
+                
+                <h4 class="mt-3">Output Rate</h4>
+                <div class="formula">
+                    Output Rate = min(Input Rate, Capacity)
+                </div>
+                <p>
+                    This means the output rate of a station is determined by either the rate at which items enter the station
+                    or the capacity of the station, whichever is lower.
+                </p>
+            </div>
+        </div>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Bottlenecks and Their Impact</h3>
+                <p>
+                    A bottleneck is the step in a process with the lowest capacity, which limits the overall capacity of the entire process.
+                    Identifying bottlenecks is essential for process improvement.
+                </p>
+                
+                <div class="interactive-element">
+                    <h4>Interactive Example: Identifying Bottlenecks</h4>
+                    <p>Imagine a manufacturing process with four stations:</p>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Station</th>
+                                <th>Processing Time (minutes)</th>
+                                <th>Capacity (units/hour)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Assembly</td>
+                                <td>3 minutes</td>
+                                <td>20 units/hour</td>
+                            </tr>
+                            <tr>
+                                <td>Testing</td>
+                                <td>4 minutes</td>
+                                <td>15 units/hour</td>
+                            </tr>
+                            <tr class="table-warning">
+                                <td>Quality Control</td>
+                                <td>6 minutes</td>
+                                <td>10 units/hour</td>
+                            </tr>
+                            <tr>
+                                <td>Packaging</td>
+                                <td>2 minutes</td>
+                                <td>30 units/hour</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        In this process, <strong>Quality Control</strong> is the bottleneck with a capacity of only 10 units/hour.
+                        No matter how fast the other stations work, the overall process capacity cannot exceed 10 units/hour
+                        until this bottleneck is addressed.
+                    </p>
+                </div>
+                
+                <div class="key-point mt-4">
+                    <p>
+                        <strong>Bottleneck Principle:</strong> The throughput of any process is limited by its slowest step.
+                        To improve overall process performance, focus on enhancing the capacity of the bottleneck.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Line Balancing</h3>
+                <p>
+                    Line balancing is the process of distributing workload evenly across workstations to minimize idle time
+                    and maximize process efficiency. It's particularly important in assembly lines and production systems.
+                </p>
+                
+                <h4>Key Terms in Line Balancing</h4>
+                <ul>
+                    <li>
+                        <strong>Takt Time:</strong> The rate at which products need to be completed to meet customer demand.
+                        <div class="formula">
+                            Takt time = Available Production Time / Required Output Rate
+                        </div>
+                        <div class="formula">
+                            Takt time = Available Working Time / Customer Demand
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Cycle Time:</strong> The time between successive units coming off the end of a production line.
+                    </li>
+                    <li>
+                        <strong>Precedence Diagram:</strong> A visual representation showing the sequence of operations and their dependencies.
+                    </li>
+                </ul>
+                
+                <h4 class="mt-4">Line Balancing Procedure</h4>
+                <ol>
+                    <li>Draw a precedence diagram to visualize task dependencies</li>
+                    <li>Determine the Takt time based on customer demand</li>
+                    <li>Calculate the theoretical minimum number of workstations:
+                        <div class="formula">
+                            Minimum Workstations = Total Task Time / Takt Time
+                        </div>
+                    </li>
+                    <li>Assign tasks to workstations while respecting precedence relationships</li>
+                    <li>Evaluate the balance efficiency:
+                        <div class="formula">
+                            Balance Efficiency = (Sum of Task Times) / (Number of Workstations × Cycle Time) × 100%
+                        </div>
+                    </li>
+                </ol>
+                
+                <div class="mt-4">
+                    <h4>Example: Line Balancing Calculation</h4>
+                    <p>Given the following task information:</p>
+                    <ul>
+                        <li>7 tasks with times: 2, 3, 4, 3, 6, 5, 2 minutes</li>
+                        <li>Total task time: 25 minutes</li>
+                        <li>Takt time: 9 minutes</li>
+                    </ul>
+                    
+                    <p><strong>Step 1:</strong> Calculate theoretical minimum workstations</p>
+                    <div class="formula">
+                        Minimum Workstations = 25 minutes / 9 minutes = 2.78 = 3 workstations
+                    </div>
+                    
+                    <p><strong>Step 2:</strong> After assigning tasks optimally, we might have:</p>
+                    <ul>
+                        <li>Workstation 1: Tasks 1 & 2 = 5 minutes</li>
+                        <li>Workstation 2: Tasks 3 & 4 = 7 minutes</li>
+                        <li>Workstation 3: Tasks 5, 6 & 7 = 13 minutes</li>
+                    </ul>
+                    
+                    <p><strong>Step 3:</strong> Calculate balance efficiency</p>
+                    <div class="formula">
+                        Cycle Time = 13 minutes (longest workstation time)
+                        <br>
+                        Balance Efficiency = 25 / (3 × 13) × 100% = 64.1%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">Process Flow Visualization</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Process Flow Diagrams</h3>
+                <p>
+                    Process flow diagrams use standard symbols to represent different elements of a process,
+                    making it easier to analyze and improve the process.
+                </p>
+                
+                <h4 class="mt-3">Common Symbols in Process Flow Diagrams</h4>
+                <div class="row mt-3">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-square fa-2x mb-3 text-primary"></i>
+                                <h5>Operation</h5>
+                                <p class="small">Represents a task or activity that adds value or changes the product</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-arrow-right fa-2x mb-3 text-primary"></i>
+                                <h5>Transportation</h5>
+                                <p class="small">Movement of materials or information from one location to another</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-clipboard-check fa-2x mb-3 text-primary"></i>
+                                <h5>Inspection</h5>
+                                <p class="small">Verifying quality or quantity (doesn't change the product)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-hourglass-half fa-2x mb-3 text-primary"></i>
+                                <h5>Delay</h5>
+                                <p class="small">Temporary storage or wait time between operations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-warehouse fa-2x mb-3 text-primary"></i>
+                                <h5>Storage</h5>
+                                <p class="small">Controlled storage of materials or products</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-random fa-2x mb-3 text-primary"></i>
+                                <h5>Decision</h5>
+                                <p class="small">Point where different paths can be taken based on conditions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <h2 class="section-header">Process Improvement Strategies</h2>
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>Techniques for Process Improvement</h3>
+                
+                <div class="accordion" id="processImprovementAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                1. Eliminate Bottlenecks
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#processImprovementAccordion">
+                            <div class="accordion-body">
+                                <p>Strategies to address bottlenecks:</p>
+                                <ul>
+                                    <li>Add more resources (people, machines) to the bottleneck operation</li>
+                                    <li>Redesign the process to reduce work at the bottleneck</li>
+                                    <li>Implement parallel processing at the bottleneck</li>
+                                    <li>Reduce variability in the bottleneck process</li>
+                                    <li>Shift some tasks from the bottleneck to non-bottleneck stations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                2. Reduce Setup Time
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#processImprovementAccordion">
+                            <div class="accordion-body">
+                                <p>Setup time is the time required to prepare a machine or workstation for a different product or operation.</p>
+                                <p>Techniques to reduce setup time:</p>
+                                <ul>
+                                    <li>SMED (Single-Minute Exchange of Dies): Separating internal and external setup activities</li>
+                                    <li>Standardize setup procedures</li>
+                                    <li>Use quick-change fixtures and tools</li>
+                                    <li>Implement parallel setup operations</li>
+                                    <li>Eliminate adjustments through better design</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                3. Implement Pull Systems
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#processImprovementAccordion">
+                            <div class="accordion-body">
+                                <p>Pull systems, like kanban, only produce items when they are needed by downstream processes.</p>
+                                <p>Benefits of pull systems:</p>
+                                <ul>
+                                    <li>Reduced work-in-process inventory</li>
+                                    <li>Shorter lead times</li>
+                                    <li>Better visibility of problems</li>
+                                    <li>Greater flexibility to respond to changes</li>
+                                    <li>Lower production costs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                4. Reduce Process Variation
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#processImprovementAccordion">
+                            <div class="accordion-body">
+                                <p>Variation in processes leads to inefficiency, quality problems, and reduced capacity.</p>
+                                <p>Methods to reduce variation:</p>
+                                <ul>
+                                    <li>Statistical Process Control (SPC)</li>
+                                    <li>Standardized work procedures</li>
+                                    <li>Mistake-proofing (Poka-Yoke)</li>
+                                    <li>Regular maintenance of equipment</li>
+                                    <li>Training and skill development</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 mb-5">
+    <div class="col-lg-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3>Summary: Key Takeaways</h3>
+                <ul>
+                    <li>Process flow analysis helps identify bottlenecks and inefficiencies in operations</li>
+                    <li>The capacity of a process is limited by its bottleneck</li>
+                    <li>Line balancing optimizes workload distribution across workstations</li>
+                    <li>Takt time sets the pace of production based on customer demand</li>
+                    <li>Process improvement strategies include eliminating bottlenecks, reducing setup time, implementing pull systems, and reducing variation</li>
+                </ul>
+                
+                <div class="mt-4">
+                    <a href="/calculators" class="btn btn-primary">Try Process Flow Calculators</a>
+                    <a href="/quiz" class="btn btn-outline-primary ms-2">Test Your Knowledge</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

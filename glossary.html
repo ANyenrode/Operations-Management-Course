@@ -1,0 +1,273 @@
+{% extends 'layout.html' %}
+
+{% block title %}Glossary - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Glossary</li>
+            </ol>
+        </nav>
+        <h1 class="section-header">Operations Management Glossary</h1>
+        <p class="lead">This glossary provides definitions of key terms and concepts covered in the Operations Management course.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="mb-4">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" id="glossary-search" class="form-control" placeholder="Search glossary terms...">
+                    </div>
+                </div>
+                
+                <div class="glossary-filter mb-4">
+                    <span class="me-2">Filter by topic:</span>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-sm btn-outline-primary active" data-filter="all">All</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-filter="operations-strategy">Operations Strategy</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-filter="game-theory">Game Theory</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-filter="demand-forecasting">Demand Forecasting</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-filter="service-operations">Service Operations</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-filter="process-design">Process Design</button>
+                    </div>
+                </div>
+                
+                <div id="glossary-container">
+                    <!-- Operations Strategy Terms -->
+                    <div class="glossary-item" data-topic="operations-strategy">
+                        <h4 class="glossary-term">Operations Management</h4>
+                        <p>The set of activities that creates value in the form of goods and services by transforming inputs into outputs. Operations is the part of a business organization responsible for producing what customers want.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="operations-strategy">
+                        <h4 class="glossary-term">Supply Chain</h4>
+                        <p>A global network of organizations and activities involved in the design of goods/services, transformation of inputs into outputs, consuming products/services, and disposal of merchandise/services.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="operations-strategy">
+                        <h4 class="glossary-term">Triple Bottom Line</h4>
+                        <p>A theory that expands business success metrics to include contributions to environmental health (planet), social well-being (people), and the economy (profit).</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="operations-strategy">
+                        <h4 class="glossary-term">Performance Objectives</h4>
+                        <p>Key operational goals including Cost, Quality, Speed, Dependability, and Flexibility that guide decision-making and resource allocation in operations management.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="operations-strategy">
+                        <h4 class="glossary-term">Decision Phases</h4>
+                        <p>The levels of planning in operations management, including strategic (long-term), tactical (medium-term), and operational (short-term) decisions.</p>
+                    </div>
+                    
+                    <!-- Game Theory Terms -->
+                    <div class="glossary-item" data-topic="game-theory">
+                        <h4 class="glossary-term">Nash Equilibrium</h4>
+                        <p>A state in a game where no player can improve their payoff by unilaterally changing their strategy, given the strategies chosen by others.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="game-theory">
+                        <h4 class="glossary-term">Best Response</h4>
+                        <p>The strategy that produces the most favorable outcome for a player, given what they believe the other players will do.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="game-theory">
+                        <h4 class="glossary-term">Dominant Strategy</h4>
+                        <p>The best response to all possible strategies, independent of the opponent's action.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="game-theory">
+                        <h4 class="glossary-term">Prisoner's Dilemma</h4>
+                        <p>A scenario in game theory that illustrates why two rational individuals might not cooperate, even when it is in their best interest to do so.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="game-theory">
+                        <h4 class="glossary-term">Stackelberg Model</h4>
+                        <p>A strategic game in which one firm (the leader) makes its decisions before the other firms (the followers). This model is used to understand how businesses might behave when one company has the advantage of moving first.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="game-theory">
+                        <h4 class="glossary-term">Cournot Model</h4>
+                        <p>A model of duopoly where firms compete by simultaneously choosing the quantity of output to produce, taking their competitors' decisions as given.</p>
+                    </div>
+                    
+                    <!-- Demand Forecasting Terms -->
+                    <div class="glossary-item" data-topic="demand-forecasting">
+                        <h4 class="glossary-term">Demand Forecasting</h4>
+                        <p>A decision-making process where managers predict future demand patterns using historical data and other information.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="demand-forecasting">
+                        <h4 class="glossary-term">Time Series</h4>
+                        <p>A sequence of data points collected or recorded at specific time intervals, used for analyzing patterns and making forecasts.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="demand-forecasting">
+                        <h4 class="glossary-term">Forecast Error</h4>
+                        <p>The difference between the historical sales data and the forecast, calculated as: Error = Actual - Forecast.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="demand-forecasting">
+                        <h4 class="glossary-term">Mean Absolute Percentage Error (MAPE)</h4>
+                        <p>A measure of forecast accuracy calculated as the average of percentage errors. Cannot be used when historical data contains zeros.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="demand-forecasting">
+                        <h4 class="glossary-term">Simple Moving Average (SMA)</h4>
+                        <p>A forecasting method that calculates the average of the n most recent observations to predict the next period.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="demand-forecasting">
+                        <h4 class="glossary-term">Weighted Moving Average (WMA)</h4>
+                        <p>A forecasting method that assigns different weights to different periods, typically giving more weight to more recent observations.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="demand-forecasting">
+                        <h4 class="glossary-term">Simple Exponential Smoothing (SES)</h4>
+                        <p>A forecasting method that gives exponentially decreasing weights to older observations. The parameter alpha (α) determines how much weight is given to the most recent observation.</p>
+                    </div>
+                    
+                    <!-- Service Operations Terms -->
+                    <div class="glossary-item" data-topic="service-operations">
+                        <h4 class="glossary-term">Queuing System</h4>
+                        <p>A system that involves customers arriving for service, waiting if service is not immediately available, and leaving after being served.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="service-operations">
+                        <h4 class="glossary-term">M/M/1 Queue</h4>
+                        <p>A basic queuing model with a single server, exponential interarrival times (Poisson process), and exponential service times.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="service-operations">
+                        <h4 class="glossary-term">Arrival Rate (λ)</h4>
+                        <p>The mean arrival rate in a queuing system, representing the expected capacity demand per time unit.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="service-operations">
+                        <h4 class="glossary-term">Service Rate (μ)</h4>
+                        <p>The mean service rate in a queuing system, representing the expected capacity per time unit.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="service-operations">
+                        <h4 class="glossary-term">Service Utilization Factor (ρ)</h4>
+                        <p>The ratio of arrival rate to service rate (ρ = λ / μ), representing the proportion of time the server is busy.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="service-operations">
+                        <h4 class="glossary-term">Little's Law</h4>
+                        <p>A theorem stating that the average number of customers in a queuing system (L) equals the average arrival rate (λ) multiplied by the average time spent in the system (W).</p>
+                    </div>
+                    
+                    <!-- Process Design Terms -->
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Process Design</h4>
+                        <p>The sequence of activities used to transform input resources into outputs, influenced by volume (number of goods/services) and variety (multiplicity of goods/services).</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Project Process</h4>
+                        <p>A process type characterized by high variety and low volume, dealing with highly customized, one-off products or services.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Jobbing Process</h4>
+                        <p>A process type with high variety and low volume, where products share the same resources but each has unique specifications.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Batch Process</h4>
+                        <p>A process type with medium volume and medium variety, where products are produced in batches with equipment reset between batches.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Mass Process</h4>
+                        <p>A process type with high volume and low variety, producing standardized products with dedicated equipment.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Continuous Process</h4>
+                        <p>A process type with very high volume and very low variety, operating 24/7 with highly specialized equipment.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Fixed-position Layout</h4>
+                        <p>A layout where the product or service remains stationary while resources are moved to it, used for large products like ships or buildings.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Functional Layout (Process Layout)</h4>
+                        <p>A layout where resources are grouped based on function or process (e.g., machining department, assembly department), designed based on the convenience and function of transforming resources.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Cell Layout</h4>
+                        <p>A layout where machines are grouped according to the process requirements for a set of similar items (part families), often arranged in a "shop-within-a-shop."</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Product Layout (Line Layout)</h4>
+                        <p>A layout where resources are laid out based on the sequence of production, representing a linear sequence of transformation.</p>
+                    </div>
+                    
+                    <div class="glossary-item" data-topic="process-design">
+                        <h4 class="glossary-term">Customer Order Decoupling Point (CODP)</h4>
+                        <p>The point in the value chain where a product is linked to a specific customer order, dividing forecast-driven activities from order-driven activities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Glossary search functionality
+    const searchInput = document.getElementById('glossary-search');
+    const glossaryItems = document.querySelectorAll('.glossary-item');
+    
+    searchInput.addEventListener('keyup', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        glossaryItems.forEach(item => {
+            const term = item.querySelector('.glossary-term').textContent.toLowerCase();
+            const definition = item.querySelector('p').textContent.toLowerCase();
+            
+            if (term.includes(searchTerm) || definition.includes(searchTerm)) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+    
+    // Topic filter functionality
+    const filterButtons = document.querySelectorAll('.glossary-filter button');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            const filter = this.getAttribute('data-filter');
+            
+            glossaryItems.forEach(item => {
+                if (filter === 'all' || item.getAttribute('data-topic') === filter) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

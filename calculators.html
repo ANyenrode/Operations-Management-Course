@@ -1,0 +1,528 @@
+{% extends 'layout.html' %}
+
+{% block title %}Calculators - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Calculators</li>
+            </ol>
+        </nav>
+        <h1 class="section-header">Interactive Calculators</h1>
+        <p class="lead">Use these calculators to apply the concepts learned in the Operations Management course to real-world scenarios and practice calculations.</p>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <ul class="nav nav-tabs card-header-tabs" id="calculator-tabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="forecasting-tab" data-bs-toggle="tab" data-bs-target="#forecasting" type="button" role="tab" aria-controls="forecasting" aria-selected="true">Demand Forecasting</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="queuing-tab" data-bs-toggle="tab" data-bs-target="#queuing" type="button" role="tab" aria-controls="queuing" aria-selected="false">Queuing Theory</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="eoq-tab" data-bs-toggle="tab" data-bs-target="#eoq" type="button" role="tab" aria-controls="eoq" aria-selected="false">EOQ Calculator</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="process-tab" data-bs-toggle="tab" data-bs-target="#process" type="button" role="tab" aria-controls="process" aria-selected="false">Process Flow</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="project-tab" data-bs-toggle="tab" data-bs-target="#project" type="button" role="tab" aria-controls="project" aria-selected="false">Project Analysis</button>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body">
+                <div class="tab-content" id="calculator-tab-content">
+                    <!-- Forecasting Calculator -->
+                    <div class="tab-pane fade show active" id="forecasting" role="tabpanel" aria-labelledby="forecasting-tab">
+                        <h2 class="card-title h4 mb-4">Demand Forecasting Calculator</h2>
+                        <p>Calculate forecasts using various methods based on historical data. Enter comma-separated values for your time series data.</p>
+                        
+                        <form id="forecast-form" class="calculator-form">
+                            <div class="mb-3">
+                                <label for="forecast-data" class="form-label">Historical Data (comma-separated)</label>
+                                <input type="text" class="form-control" id="forecast-data" placeholder="142, 156, 165, 178, 184, 196..." required>
+                                <div class="form-text">Enter a series of numbers separated by commas (e.g., 142, 156, 165).</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="forecast-method" class="form-label">Forecasting Method</label>
+                                <select class="form-select" id="forecast-method" required>
+                                    <option value="naive">Naïve Method</option>
+                                    <option value="sma">Simple Moving Average (SMA)</option>
+                                    <option value="ses">Simple Exponential Smoothing (SES)</option>
+                                    <option value="wma">Weighted Moving Average (WMA)</option>
+                                </select>
+                            </div>
+                            
+                            <div id="forecast-params">
+                                <!-- Dynamic parameters will be inserted here based on selected method -->
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Calculate Forecast</button>
+                        </form>
+                        
+                        <div id="forecast-result" class="mt-4">
+                            <!-- Results will be displayed here -->
+                        </div>
+                        
+                        <div class="card mt-5">
+                            <div class="card-header">
+                                <h5 class="mb-0">About Forecasting Methods</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="accordion" id="forecastingAccordion">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="headingNaive">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNaive" aria-expanded="false" aria-controls="collapseNaive">
+                                                Naïve Method
+                                            </button>
+                                        </h2>
+                                        <div id="collapseNaive" class="accordion-collapse collapse" aria-labelledby="headingNaive" data-bs-parent="#forecastingAccordion">
+                                            <div class="accordion-body">
+                                                <p>The Naïve Method uses the most recent observation as the forecast for the next period.</p>
+                                                <div class="formula">
+                                                    F<sub>t+1</sub> = A<sub>t</sub>
+                                                </div>
+                                                <p>Where:</p>
+                                                <ul>
+                                                    <li>F<sub>t+1</sub> is the forecast for the next period</li>
+                                                    <li>A<sub>t</sub> is the actual value in the current period</li>
+                                                </ul>
+                                                <p>This method is simple and serves as a good benchmark for comparing more complex methods. It works best when data has no clear pattern or for very short-term forecasts.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="headingSMA">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSMA" aria-expanded="false" aria-controls="collapseSMA">
+                                                Simple Moving Average (SMA)
+                                            </button>
+                                        </h2>
+                                        <div id="collapseSMA" class="accordion-collapse collapse" aria-labelledby="headingSMA" data-bs-parent="#forecastingAccordion">
+                                            <div class="accordion-body">
+                                                <p>The Simple Moving Average takes the average of the n most recent observations.</p>
+                                                <div class="formula">
+                                                    F<sub>t+1</sub> = (A<sub>t</sub> + A<sub>t-1</sub> + ... + A<sub>t-n+1</sub>) / n
+                                                </div>
+                                                <p>Where:</p>
+                                                <ul>
+                                                    <li>F<sub>t+1</sub> is the forecast for the next period</li>
+                                                    <li>A<sub>t</sub>, A<sub>t-1</sub>, etc. are the actual values in the current and previous periods</li>
+                                                    <li>n is the number of periods in the moving average</li>
+                                                </ul>
+                                                <p>SMA smooths out short-term fluctuations and is best used when data is relatively stable with minimal trend or seasonality. Larger values of n produce more smoothing but less responsiveness to recent changes.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="headingSES">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSES" aria-expanded="false" aria-controls="collapseSES">
+                                                Simple Exponential Smoothing (SES)
+                                            </button>
+                                        </h2>
+                                        <div id="collapseSES" class="accordion-collapse collapse" aria-labelledby="headingSES" data-bs-parent="#forecastingAccordion">
+                                            <div class="accordion-body">
+                                                <p>Simple Exponential Smoothing calculates a weighted average of all past observations, with weights declining exponentially as observations get older.</p>
+                                                <div class="formula">
+                                                    F<sub>t+1</sub> = αA<sub>t</sub> + (1-α)F<sub>t</sub>
+                                                </div>
+                                                <p>Where:</p>
+                                                <ul>
+                                                    <li>F<sub>t+1</sub> is the forecast for the next period</li>
+                                                    <li>A<sub>t</sub> is the actual value in the current period</li>
+                                                    <li>F<sub>t</sub> is the forecast for the current period</li>
+                                                    <li>α (alpha) is the smoothing constant (0 < α < 1)</li>
+                                                </ul>
+                                                <p>Larger values of α give more weight to recent observations, making the forecast more responsive to changes but potentially more sensitive to random fluctuations. SES is most effective when data has no clear trend or seasonality.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="headingWMA">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWMA" aria-expanded="false" aria-controls="collapseWMA">
+                                                Weighted Moving Average (WMA)
+                                            </button>
+                                        </h2>
+                                        <div id="collapseWMA" class="accordion-collapse collapse" aria-labelledby="headingWMA" data-bs-parent="#forecastingAccordion">
+                                            <div class="accordion-body">
+                                                <p>The Weighted Moving Average assigns different weights to different periods, typically giving more weight to more recent observations.</p>
+                                                <div class="formula">
+                                                    F<sub>t+1</sub> = (w<sub>1</sub>A<sub>t</sub> + w<sub>2</sub>A<sub>t-1</sub> + ... + w<sub>n</sub>A<sub>t-n+1</sub>) / (w<sub>1</sub> + w<sub>2</sub> + ... + w<sub>n</sub>)
+                                                </div>
+                                                <p>Where:</p>
+                                                <ul>
+                                                    <li>F<sub>t+1</sub> is the forecast for the next period</li>
+                                                    <li>A<sub>t</sub>, A<sub>t-1</sub>, etc. are the actual values in the current and previous periods</li>
+                                                    <li>w<sub>1</sub>, w<sub>2</sub>, etc. are the weights assigned to each period</li>
+                                                </ul>
+                                                <p>WMA allows for more customized weighting of historical data. Common weight patterns include decreasing weights (e.g., 3,2,1) or weights that sum to 1 (e.g., 0.5, 0.3, 0.2).</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Queuing Theory Calculator -->
+                    <div class="tab-pane fade" id="queuing" role="tabpanel" aria-labelledby="queuing-tab">
+                        <h2 class="card-title h4 mb-4">Queuing Theory Calculator (M/M/1 Model)</h2>
+                        <p>Calculate key performance metrics for a single-server queuing system with exponential interarrival and service times (M/M/1 model).</p>
+                        
+                        <form id="queuing-form" class="calculator-form">
+                            <div class="mb-3">
+                                <label for="arrival-rate" class="form-label">Arrival Rate (λ)</label>
+                                <input type="number" class="form-control" id="arrival-rate" min="0.01" step="0.01" placeholder="5" required>
+                                <div class="form-text">Average number of arrivals per time unit (e.g., customers per hour).</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="service-rate" class="form-label">Service Rate (μ)</label>
+                                <input type="number" class="form-control" id="service-rate" min="0.01" step="0.01" placeholder="6" required>
+                                <div class="form-text">Average number of customers that can be served per time unit.</div>
+                            </div>
+                            
+                            <div class="alert alert-warning">
+                                <strong>Note:</strong> For a stable queue, the arrival rate must be less than the service rate (λ < μ).
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Calculate Queue Metrics</button>
+                        </form>
+                        
+                        <div id="queuing-result" class="mt-4">
+                            <!-- Results will be displayed here -->
+                        </div>
+                        
+                        <div class="card mt-5">
+                            <div class="card-header">
+                                <h5 class="mb-0">About M/M/1 Queuing Model</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>The M/M/1 queuing model represents a system with a single server where both arrivals and service times follow exponential distributions (or equivalently, Poisson processes). This model assumes:</p>
+                                <ul>
+                                    <li>Single server</li>
+                                    <li>First-come, first-served (FCFS) queue discipline</li>
+                                    <li>Unlimited queue capacity</li>
+                                    <li>Infinite customer population</li>
+                                    <li>No balking or reneging (customers join the queue and stay until served)</li>
+                                </ul>
+                                
+                                <h5 class="mt-4">Key Formulas:</h5>
+                                
+                                <div class="formula mt-3">
+                                    <strong>Service Utilization Factor (ρ):</strong><br>
+                                    ρ = λ / μ
+                                </div>
+                                <p class="text-muted small">Represents the percentage of time the server is busy. Must be less than 1 for a stable system.</p>
+                                
+                                <div class="formula">
+                                    <strong>Average number of customers in the system (L):</strong><br>
+                                    L = λ / (μ - λ) = ρ / (1 - ρ)
+                                </div>
+                                <p class="text-muted small">Total number of customers in the queue and in service.</p>
+                                
+                                <div class="formula">
+                                    <strong>Average number of customers in the queue (Lq):</strong><br>
+                                    Lq = λ² / [μ(μ - λ)] = ρ² / (1 - ρ)
+                                </div>
+                                <p class="text-muted small">Number of customers waiting in line (excluding the one being served).</p>
+                                
+                                <div class="formula">
+                                    <strong>Average time spent in the system (W):</strong><br>
+                                    W = 1 / (μ - λ) = L / λ
+                                </div>
+                                <p class="text-muted small">Time from arrival until service completion.</p>
+                                
+                                <div class="formula">
+                                    <strong>Average time spent in the queue (Wq):</strong><br>
+                                    Wq = λ / [μ(μ - λ)] = W - 1/μ = Lq / λ
+                                </div>
+                                <p class="text-muted small">Time spent waiting before service begins.</p>
+                                
+                                <div class="alert alert-info mt-4">
+                                    <strong>Little's Law:</strong> A fundamental relationship in queuing theory states that L = λW and Lq = λWq. This law applies to virtually all stable queuing systems, regardless of specific assumptions.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- EOQ Calculator -->
+                    <div class="tab-pane fade" id="eoq" role="tabpanel" aria-labelledby="eoq-tab">
+                        <h2 class="card-title h4 mb-4">Economic Order Quantity (EOQ) Calculator</h2>
+                        <p>Calculate the optimal order quantity that minimizes total inventory costs.</p>
+                        
+                        <form id="eoq-form" class="calculator-form">
+                            <div class="mb-3">
+                                <label for="annual-demand" class="form-label">Annual Demand (D)</label>
+                                <input type="number" class="form-control" id="annual-demand" min="1" step="1" placeholder="10000" required>
+                                <div class="form-text">Total demand for the product per year (units).</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="ordering-cost" class="form-label">Ordering Cost (S)</label>
+                                <input type="number" class="form-control" id="ordering-cost" min="0.01" step="0.01" placeholder="50" required>
+                                <div class="form-text">Cost per order ($).</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="holding-cost" class="form-label">Holding Cost (H)</label>
+                                <input type="number" class="form-control" id="holding-cost" min="0.01" step="0.01" placeholder="2" required>
+                                <div class="form-text">Cost of holding one unit for one year ($).</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="lead-time" class="form-label">Lead Time (L) - Optional</label>
+                                <input type="number" class="form-control" id="lead-time" min="0.01" step="0.01" placeholder="7">
+                                <div class="form-text">Time from placing an order to receiving it (days).</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="daily-demand" class="form-label">Daily Demand - Optional</label>
+                                <input type="number" class="form-control" id="daily-demand" min="0.01" step="0.01" placeholder="40">
+                                <div class="form-text">Average daily demand (units/day). Required for ROP calculation.</div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Calculate EOQ</button>
+                        </form>
+                        
+                        <div id="eoq-result" class="mt-4">
+                            <!-- Results will be displayed here -->
+                        </div>
+                        
+                        <div class="card mt-5">
+                            <div class="card-header">
+                                <h5 class="mb-0">About the EOQ Model</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>The Economic Order Quantity (EOQ) model helps determine the optimal order quantity that minimizes total inventory costs, balancing ordering costs and holding costs.</p>
+                                
+                                <h6 class="mt-4">Key Formulas:</h6>
+                                <div class="formula">
+                                    EOQ = √(2DS/H)
+                                </div>
+                                <p>Where:</p>
+                                <ul>
+                                    <li>D = Annual demand</li>
+                                    <li>S = Ordering cost per order</li>
+                                    <li>H = Holding cost per unit per year</li>
+                                </ul>
+                                
+                                <div class="formula mt-3">
+                                    Number of orders per year = D / EOQ
+                                </div>
+                                
+                                <div class="formula mt-3">
+                                    Time between orders = Working days per year / Number of orders
+                                </div>
+                                
+                                <div class="formula mt-3">
+                                    Total annual inventory cost = Ordering cost + Holding cost
+                                    <br>
+                                    = S(D/Q) + H(Q/2)
+                                </div>
+                                
+                                <div class="formula mt-3">
+                                    Reorder Point (ROP) = Lead time × Daily demand
+                                </div>
+                                
+                                <p class="mt-3"><strong>Assumptions:</strong></p>
+                                <ul>
+                                    <li>Demand is known and constant</li>
+                                    <li>Lead time is known and constant</li>
+                                    <li>Receipt of inventory is instantaneous</li>
+                                    <li>No quantity discounts</li>
+                                    <li>The only variable costs are ordering and holding costs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Process Flow Calculator -->
+                    <div class="tab-pane fade" id="process" role="tabpanel" aria-labelledby="process-tab">
+                        <h2 class="card-title h4 mb-4">Process Flow Analysis</h2>
+                        <p>Calculate throughput, capacity, and identify bottlenecks in a production process.</p>
+                        
+                        <form id="process-form" class="calculator-form">
+                            <div class="mb-3">
+                                <label class="form-label">Enter Process Stations</label>
+                                <div id="stations-container">
+                                    <div class="station-input row mb-2">
+                                        <div class="col-4">
+                                            <input type="text" class="form-control station-name" placeholder="Station Name" required>
+                                        </div>
+                                        <div class="col-4">
+                                            <input type="number" class="form-control station-time" min="0.01" step="0.01" placeholder="Processing Time (min)" required>
+                                        </div>
+                                        <div class="col-3">
+                                            <input type="number" class="form-control station-workers" min="1" step="1" placeholder="Workers" value="1" required>
+                                        </div>
+                                        <div class="col-1">
+                                            <button type="button" class="btn btn-danger btn-sm remove-station">×</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" id="add-station" class="btn btn-outline-secondary btn-sm mt-2">Add Station</button>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="working-hours" class="form-label">Working Hours Per Day</label>
+                                <input type="number" class="form-control" id="working-hours" min="0.01" step="0.01" value="8" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="target-output" class="form-label">Target Daily Output (Optional)</label>
+                                <input type="number" class="form-control" id="target-output" min="1" step="1" placeholder="100">
+                                <div class="form-text">If provided, takt time will be calculated.</div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Analyze Process Flow</button>
+                        </form>
+                        
+                        <div id="process-result" class="mt-4">
+                            <!-- Results will be displayed here -->
+                        </div>
+                        
+                        <div class="card mt-5">
+                            <div class="card-header">
+                                <h5 class="mb-0">About Process Flow Analysis</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Process flow analysis helps identify bottlenecks and optimize production processes by analyzing the capacity of each step in the production flow.</p>
+                                
+                                <h6 class="mt-4">Key Formulas:</h6>
+                                <div class="formula">
+                                    Station Capacity (units/hour) = (60 minutes × Number of workers) / Processing time per unit
+                                </div>
+                                
+                                <div class="formula mt-3">
+                                    Bottleneck = Station with the lowest capacity
+                                </div>
+                                
+                                <div class="formula mt-3">
+                                    Process Capacity = Capacity of the bottleneck station
+                                </div>
+                                
+                                <div class="formula mt-3">
+                                    Takt Time = Available working time / Customer demand
+                                </div>
+                                
+                                <div class="formula mt-3">
+                                    Station Utilization = (Station output / Station capacity) × 100%
+                                </div>
+                                
+                                <p class="mt-3"><strong>Notes:</strong></p>
+                                <ul>
+                                    <li>Improving the bottleneck station will improve the overall process capacity</li>
+                                    <li>Stations operating below capacity may have idle time</li>
+                                    <li>Takt time sets the pace needed to meet customer demand</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Management Calculator -->
+                    <div class="tab-pane fade" id="project" role="tabpanel" aria-labelledby="project-tab">
+                        <h2 class="card-title h4 mb-4">Project Analysis Calculator</h2>
+                        <p>Calculate critical path, project duration, and analyze activity scheduling for project management.</p>
+                        
+                        <div class="alert alert-info">
+                            <strong>Note:</strong> This is a simplified version for educational purposes. For complex projects, use specialized project management software.
+                        </div>
+                        
+                        <form id="project-form" class="calculator-form">
+                            <div class="mb-3">
+                                <label class="form-label">Enter Project Activities</label>
+                                <div id="activities-container">
+                                    <div class="row mb-2 activity-header">
+                                        <div class="col-2"><strong>Activity</strong></div>
+                                        <div class="col-2"><strong>Duration (days)</strong></div>
+                                        <div class="col-6"><strong>Predecessors (comma-separated)</strong></div>
+                                        <div class="col-2"></div>
+                                    </div>
+                                    <div class="activity-input row mb-2">
+                                        <div class="col-2">
+                                            <input type="text" class="form-control activity-id" placeholder="A" required>
+                                        </div>
+                                        <div class="col-2">
+                                            <input type="number" class="form-control activity-duration" min="0.1" step="0.1" placeholder="5" required>
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" class="form-control activity-predecessors" placeholder="Leave empty for start activities">
+                                        </div>
+                                        <div class="col-2">
+                                            <button type="button" class="btn btn-danger btn-sm remove-activity">×</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" id="add-activity" class="btn btn-outline-secondary btn-sm mt-2">Add Activity</button>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Calculate Project Schedule</button>
+                        </form>
+                        
+                        <div id="project-result" class="mt-4">
+                            <!-- Results will be displayed here -->
+                        </div>
+                        
+                        <div class="card mt-5">
+                            <div class="card-header">
+                                <h5 class="mb-0">About Project Analysis</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Project analysis using the Critical Path Method (CPM) helps determine the minimum project duration and identify critical activities.</p>
+                                
+                                <h6 class="mt-4">Key Terms:</h6>
+                                <ul>
+                                    <li><strong>ES (Early Start):</strong> Earliest possible time an activity can begin</li>
+                                    <li><strong>EF (Early Finish):</strong> Earliest possible time an activity can finish (ES + Duration)</li>
+                                    <li><strong>LS (Late Start):</strong> Latest possible time an activity can begin without delaying the project</li>
+                                    <li><strong>LF (Late Finish):</strong> Latest possible time an activity can finish without delaying the project</li>
+                                    <li><strong>Slack/Float:</strong> Amount of time an activity can be delayed without delaying the project (LS - ES or LF - EF)</li>
+                                    <li><strong>Critical Path:</strong> Sequence of activities with zero slack that determines the minimum project duration</li>
+                                </ul>
+                                
+                                <h6 class="mt-4">Calculations:</h6>
+                                <p><strong>Forward Pass (calculates ES and EF):</strong></p>
+                                <ul>
+                                    <li>ES of start activities = 0</li>
+                                    <li>EF = ES + Duration</li>
+                                    <li>ES of an activity = Maximum EF of all its predecessors</li>
+                                </ul>
+                                
+                                <p><strong>Backward Pass (calculates LF and LS):</strong></p>
+                                <ul>
+                                    <li>LF of end activities = EF of the last activity to finish</li>
+                                    <li>LS = LF - Duration</li>
+                                    <li>LF of an activity = Minimum LS of all its successors</li>
+                                </ul>
+                                
+                                <p><strong>Slack Calculation:</strong></p>
+                                <div class="formula">
+                                    Slack = LS - ES = LF - EF
+                                </div>
+                                
+                                <p><strong>Critical Path:</strong> Activities with zero slack</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/calculators.js') }}"></script>
+{% endblock %}

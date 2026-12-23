@@ -1,0 +1,602 @@
+{% extends 'layout.html' %}
+
+{% block title %}Process Design & Layout - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Process Design & Layout</li>
+            </ol>
+        </nav>
+        <h1 class="section-header">Process Design & Layout</h1>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Introduction to Process Design</h2>
+                <p class="card-text">Process design involves structuring operations to efficiently transform inputs into outputs. It defines the sequence of activities, the required resources, and how these elements are organized to create products or services.</p>
+                
+                <div class="key-point my-4">
+                    <h5>Key Concept:</h5>
+                    <p>Operations Process Design involves the sequence of activities used to transform input resources into outputs. The design is strongly influenced by Volume (number of goods/services) and Variety (multiplicity of goods/services).</p>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5>Process Design Objectives:</h5>
+                        <ul>
+                            <li>Meet customer requirements for quality, speed, and flexibility</li>
+                            <li>Achieve operational efficiency and cost-effectiveness</li>
+                            <li>Ensure process reliability and consistency</li>
+                            <li>Enable effective resource utilization</li>
+                            <li>Support organizational strategy and competitive priorities</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Process Design Decisions:</h5>
+                        <ul>
+                            <li><strong>Process type:</strong> How specialized or general the process should be</li>
+                            <li><strong>Process flow:</strong> The sequence and connections between activities</li>
+                            <li><strong>Technology:</strong> What equipment and systems to use</li>
+                            <li><strong>Capacity:</strong> How much output the process can produce</li>
+                            <li><strong>Inventory:</strong> How much work-in-process to allow</li>
+                            <li><strong>Layout:</strong> The physical arrangement of resources</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="chart-container">
+                            <canvas id="volume-variety-chart"></canvas>
+                        </div>
+                        <p class="text-center text-muted small mt-2">Process types mapped on the volume-variety spectrum</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Process Types</h2>
+                <p class="card-text">Processes can be classified into different types based on their volume-variety characteristics. Understanding these process types helps in selecting appropriate design configurations for different operational contexts.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5>Manufacturing Process Types:</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Process Type</th>
+                                        <th>Volume-Variety Characteristics</th>
+                                        <th>Key Features</th>
+                                        <th>Examples</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Project</strong></td>
+                                        <td>Very low volume, very high variety</td>
+                                        <td>
+                                            <ul>
+                                                <li>Highly customized, one-off products</li>
+                                                <li>Extended timeframes</li>
+                                                <li>High resource flexibility</li>
+                                                <li>Usually at a fixed position</li>
+                                            </ul>
+                                        </td>
+                                        <td>Shipbuilding, construction projects, film production, custom machinery</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Jobbing</strong></td>
+                                        <td>Low volume, high variety</td>
+                                        <td>
+                                            <ul>
+                                                <li>Products share resources</li>
+                                                <li>Each product has unique specifications</li>
+                                                <li>Skilled labor requirement</li>
+                                                <li>General-purpose equipment</li>
+                                            </ul>
+                                        </td>
+                                        <td>Special tools, prototype products, custom furniture, specialty printing</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Batch</strong></td>
+                                        <td>Medium volume, medium variety</td>
+                                        <td>
+                                            <ul>
+                                                <li>Products produced in batches</li>
+                                                <li>Same process used for multiple products</li>
+                                                <li>Equipment reset between batches</li>
+                                                <li>Production repeats over time</li>
+                                            </ul>
+                                        </td>
+                                        <td>Clothing manufacture, bakery products, pharmaceutical production</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mass</strong></td>
+                                        <td>High volume, low variety</td>
+                                        <td>
+                                            <ul>
+                                                <li>Standardized products</li>
+                                                <li>Dedicated equipment</li>
+                                                <li>Linear sequential flow</li>
+                                                <li>High capital investment</li>
+                                            </ul>
+                                        </td>
+                                        <td>Automobile assembly, consumer electronics, domestic appliances</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Continuous</strong></td>
+                                        <td>Very high volume, very low variety</td>
+                                        <td>
+                                            <ul>
+                                                <li>Operates 24/7</li>
+                                                <li>Highly specialized equipment</li>
+                                                <li>Capital intensive</li>
+                                                <li>Often automated</li>
+                                            </ul>
+                                        </td>
+                                        <td>Oil refining, paper manufacturing, chemical processing, electricity generation</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <h5 class="mt-4">Service Process Types:</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Process Type</th>
+                                        <th>Volume-Variety Characteristics</th>
+                                        <th>Key Features</th>
+                                        <th>Examples</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Professional Service</strong></td>
+                                        <td>Low volume, high variety</td>
+                                        <td>
+                                            <ul>
+                                                <li>Highly customized service</li>
+                                                <li>High customer contact</li>
+                                                <li>High labor intensity</li>
+                                                <li>Skilled service providers</li>
+                                            </ul>
+                                        </td>
+                                        <td>Management consulting, legal services, architectural design, healthcare</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Service Shop</strong></td>
+                                        <td>Medium volume, medium variety</td>
+                                        <td>
+                                            <ul>
+                                                <li>Some customization</li>
+                                                <li>Moderate customer contact</li>
+                                                <li>Mix of front and back office</li>
+                                                <li>Some standard processes</li>
+                                            </ul>
+                                        </td>
+                                        <td>Restaurants, retail banking, hotels, car repair services</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mass Service</strong></td>
+                                        <td>High volume, low variety</td>
+                                        <td>
+                                            <ul>
+                                                <li>Limited customization</li>
+                                                <li>Low customer contact</li>
+                                                <li>Standardized procedures</li>
+                                                <li>Often technology-driven</li>
+                                            </ul>
+                                        </td>
+                                        <td>Call centers, mass transportation, online retailers, utility companies</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Layout Types</h2>
+                <p class="card-text">Layout refers to the physical arrangement of resources in an operation. The choice of layout significantly impacts process flow, efficiency, flexibility, and customer experience.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Layout Type</th>
+                                        <th>Description</th>
+                                        <th>Key Characteristics</th>
+                                        <th>Advantages</th>
+                                        <th>Disadvantages</th>
+                                        <th>Suitable Process Types</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Fixed-position Layout</strong></td>
+                                        <td>The product or service remains stationary while resources (workers, equipment, materials) are moved to it</td>
+                                        <td>
+                                            <ul>
+                                                <li>Product too large to move</li>
+                                                <li>Resources come to the product</li>
+                                                <li>High customization</li>
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                                <li>Flexibility for product changes</li>
+                                                <li>Supports very large products</li>
+                                                <li>High customization possible</li>
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                                <li>Space requirements</li>
+                                                <li>Equipment duplication</li>
+                                                <li>Scheduling complexity</li>
+                                            </ul>
+                                        </td>
+                                        <td>Project processes (shipbuilding, construction, aircraft assembly)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Functional Layout<br>(Process Layout)</strong></td>
+                                        <td>Resources are grouped based on function or process (e.g., machining department, assembly department)</td>
+                                        <td>
+                                            <ul>
+                                                <li>Similar processes grouped together</li>
+                                                <li>Products/customers follow different paths</li>
+                                                <li>General-purpose equipment</li>
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                                <li>High flexibility for different products</li>
+                                                <li>High resource utilization</li>
+                                                <li>Expertise development</li>
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                                <li>Complex flow patterns</li>
+                                                <li>High work-in-process inventory</li>
+                                                <li>Difficult scheduling</li>
+                                            </ul>
+                                        </td>
+                                        <td>Jobbing and batch processes, professional services</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Cell Layout</strong></td>
+                                        <td>Machines are grouped according to the process requirements for a set of similar items (part families)</td>
+                                        <td>
+                                            <ul>
+                                                <li>"Shop-within-a-shop" arrangement</li>
+                                                <li>Products pre-selected for specific cells</li>
+                                                <li>Combines advantages of process and product layouts</li>
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                                <li>Reduced material handling</li>
+                                                <li>Faster throughput</li>
+                                                <li>Team-based working</li>
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                                <li>Potential duplicated equipment</li>
+                                                <li>Cell rebalancing challenges</li>
+                                                <li>Initial setup complexity</li>
+                                            </ul>
+                                        </td>
+                                        <td>Batch processes with identifiable product families</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Product Layout<br>(Line Layout)</strong></td>
+                                        <td>Resources are laid out based on the sequence of production, representing a linear sequence of transformation</td>
+                                        <td>
+                                            <ul>
+                                                <li>Sequential arrangement of resources</li>
+                                                <li>Standardized flow</li>
+                                                <li>Often specialized equipment</li>
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                                <li>High volume production</li>
+                                                <li>Low unit costs</li>
+                                                <li>Simplified control</li>
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                                <li>Low flexibility</li>
+                                                <li>Vulnerable to stoppages</li>
+                                                <li>High initial investment</li>
+                                            </ul>
+                                        </td>
+                                        <td>Mass and continuous processes, mass services</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="interactive-element mt-4">
+                            <h5 class="mb-3">Layout Visualization</h5>
+                            <div class="row text-center">
+                                <div class="col-md-3 mb-3">
+                                    <div class="border rounded p-3 h-100">
+                                        <h6>Fixed-position Layout</h6>
+                                        <div class="d-flex flex-column align-items-center justify-content-center h-100">
+                                            <div class="bg-primary p-4 rounded-circle mb-2"></div>
+                                            <div class="d-flex justify-content-around w-100">
+                                                <i class="fas fa-tools"></i>
+                                                <i class="fas fa-hard-hat"></i>
+                                                <i class="fas fa-cogs"></i>
+                                            </div>
+                                            <div class="small text-muted mt-2">Resources move to stationary product</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="border rounded p-3 h-100">
+                                        <h6>Functional Layout</h6>
+                                        <div class="d-flex flex-column h-100">
+                                            <div class="border rounded mb-2 p-2">Machining</div>
+                                            <div class="border rounded mb-2 p-2">Welding</div>
+                                            <div class="border rounded mb-2 p-2">Assembly</div>
+                                            <div class="border rounded p-2">Testing</div>
+                                            <div class="small text-muted mt-2">Similar processes grouped together</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="border rounded p-3 h-100">
+                                        <h6>Cell Layout</h6>
+                                        <div class="d-flex flex-column h-100">
+                                            <div class="border rounded mb-2 p-2">
+                                                <div class="small">Cell A</div>
+                                                <div class="d-flex justify-content-around">
+                                                    <i class="fas fa-cut"></i>
+                                                    <i class="fas fa-wrench"></i>
+                                                </div>
+                                            </div>
+                                            <div class="border rounded p-2">
+                                                <div class="small">Cell B</div>
+                                                <div class="d-flex justify-content-around">
+                                                    <i class="fas fa-hammer"></i>
+                                                    <i class="fas fa-wind"></i>
+                                                </div>
+                                            </div>
+                                            <div class="small text-muted mt-2">Grouped by product families</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="border rounded p-3 h-100">
+                                        <h6>Product Layout</h6>
+                                        <div class="d-flex flex-column h-100">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <div class="border rounded p-2"><i class="fas fa-box"></i></div>
+                                                <i class="fas fa-arrow-right"></i>
+                                                <div class="border rounded p-2"><i class="fas fa-cut"></i></div>
+                                                <i class="fas fa-arrow-right"></i>
+                                                <div class="border rounded p-2"><i class="fas fa-wrench"></i></div>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="border rounded p-2"><i class="fas fa-truck"></i></div>
+                                                <i class="fas fa-arrow-left"></i>
+                                                <div class="border rounded p-2"><i class="fas fa-check"></i></div>
+                                                <i class="fas fa-arrow-left"></i>
+                                                <div class="border rounded p-2"><i class="fas fa-paint-brush"></i></div>
+                                            </div>
+                                            <div class="small text-muted mt-2">Sequential arrangement by process flow</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Customer Order Decoupling Point (CODP)</h2>
+                <p class="card-text">The Customer Order Decoupling Point (CODP) represents the point in the value chain where a product is linked to a specific customer order. It divides forecast-driven activities (upstream) from order-driven activities (downstream).</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-7">
+                        <h5>CODP Strategies:</h5>
+                        <ul>
+                            <li><strong>Make-to-Stock (MTS):</strong> Products are manufactured and stocked in anticipation of customer orders. The CODP is at the finished goods inventory.</li>
+                            <li><strong>Assemble-to-Order (ATO):</strong> Components and subassemblies are manufactured based on forecasts, but final assembly occurs only after receiving customer orders. The CODP is at the component level.</li>
+                            <li><strong>Make-to-Order (MTO):</strong> Production begins only after receiving a customer order, but using standard designs. The CODP is at the raw materials stage.</li>
+                            <li><strong>Engineer-to-Order (ETO):</strong> Both design and production occur after receiving a customer order. The CODP is at the design stage.</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">CODP Selection Factors:</h5>
+                        <ul>
+                            <li><strong>Lead time requirements:</strong> How quickly customers expect delivery</li>
+                            <li><strong>Product customization:</strong> Degree of unique specifications needed</li>
+                            <li><strong>Demand predictability:</strong> Stability and forecasting accuracy</li>
+                            <li><strong>Production economics:</strong> Cost structure and economies of scale</li>
+                            <li><strong>Industry standards:</strong> Typical approach in the market</li>
+                        </ul>
+                        
+                        <div class="alert alert-info mt-4" role="alert">
+                            <strong>Strategic Implications:</strong> The CODP position represents a fundamental strategic choice that impacts inventory investment, lead times, customer responsiveness, and resource utilization. Moving the CODP upstream increases customization capability but typically extends lead times.
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="interactive-element">
+                            <h5 class="mb-3">CODP Visualization</h5>
+                            <div class="border rounded p-3">
+                                <div class="row text-center">
+                                    <div class="col-12 border-bottom pb-2 mb-2">
+                                        <div class="row">
+                                            <div class="col-3 text-start">Design</div>
+                                            <div class="col-3">Raw Materials</div>
+                                            <div class="col-3">Components</div>
+                                            <div class="col-3 text-end">Finished Goods</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 border-bottom pb-2 mb-2">
+                                        <div class="row position-relative">
+                                            <div class="col-12">
+                                                <div class="progress" style="height: 20px;">
+                                                    <div class="progress-bar bg-secondary" style="width: 100%">Engineer-to-Order (ETO)</div>
+                                                </div>
+                                                <div class="position-absolute" style="right: 0; top: 0; height: 20px; border-left: 2px dashed #dc3545;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 border-bottom pb-2 mb-2">
+                                        <div class="row position-relative">
+                                            <div class="col-12">
+                                                <div class="progress" style="height: 20px;">
+                                                    <div class="progress-bar bg-info" style="width: 25%"></div>
+                                                    <div class="progress-bar bg-secondary" style="width: 75%">Make-to-Order (MTO)</div>
+                                                </div>
+                                                <div class="position-absolute" style="right: 25%; top: 0; height: 20px; border-left: 2px dashed #dc3545;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 border-bottom pb-2 mb-2">
+                                        <div class="row position-relative">
+                                            <div class="col-12">
+                                                <div class="progress" style="height: 20px;">
+                                                    <div class="progress-bar bg-info" style="width: 50%"></div>
+                                                    <div class="progress-bar bg-secondary" style="width: 50%">Assemble-to-Order (ATO)</div>
+                                                </div>
+                                                <div class="position-absolute" style="right: 50%; top: 0; height: 20px; border-left: 2px dashed #dc3545;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="row position-relative">
+                                            <div class="col-12">
+                                                <div class="progress" style="height: 20px;">
+                                                    <div class="progress-bar bg-info" style="width: 75%"></div>
+                                                    <div class="progress-bar bg-secondary" style="width: 25%">Make-to-Stock (MTS)</div>
+                                                </div>
+                                                <div class="position-absolute" style="right: 75%; top: 0; height: 20px; border-left: 2px dashed #dc3545;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-6 text-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-info" style="width: 20px; height: 20px;"></div>
+                                            <span class="ms-2">Forecast-driven</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 text-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-secondary" style="width: 20px; height: 20px;"></div>
+                                            <span class="ms-2">Order-driven</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 text-center mt-2">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <div style="border-left: 2px dashed #dc3545; height: 20px;"></div>
+                                            <span class="ms-2">CODP (Customer Order Decoupling Point)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Case Study: Dell's Build-to-Order Model</h2>
+                <p class="card-text">Dell revolutionized the personal computer industry with its innovative build-to-order process design, enabling mass customization while maintaining operational efficiency.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5>Dell's Process Innovation:</h5>
+                        <ul>
+                            <li><strong>Customization strategy:</strong> Dell implemented an Assemble-to-Order (ATO) approach, positioning the CODP at the component level</li>
+                            <li><strong>Direct model:</strong> Eliminating retailers and selling directly to customers provided valuable demand information and reduced inventory</li>
+                            <li><strong>Supply chain integration:</strong> Close supplier relationships enabled just-in-time component delivery</li>
+                            <li><strong>Modular design:</strong> Common platforms with modular components facilitated customization without excessive complexity</li>
+                            <li><strong>Process layout:</strong> Cell-based assembly with specialized teams for different product families</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Benefits Achieved:</h5>
+                        <ul>
+                            <li><strong>Inventory reduction:</strong> Dell maintained just 4-5 days of inventory versus 30+ days for competitors</li>
+                            <li><strong>Cash flow advantage:</strong> Customers paid before Dell paid suppliers, creating negative working capital</li>
+                            <li><strong>Customization:</strong> Customers could configure computers to their exact specifications</li>
+                            <li><strong>Responsiveness:</strong> Dell could adjust to changing technology much faster than competitors with long retail pipelines</li>
+                            <li><strong>Market intelligence:</strong> Direct customer interaction provided real-time demand data</li>
+                        </ul>
+                        
+                        <div class="alert alert-success mt-4" role="alert">
+                            <strong>Key Insights:</strong> Dell's case demonstrates how process design decisions (CODP placement, layout, supplier integration) can create significant competitive advantage. By aligning process characteristics with market requirements for customization, Dell achieved both responsiveness and efficiency.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Self-Check Questions</h2>
+                <ol>
+                    <li class="mb-2">What are the key differences between project, jobbing, batch, mass, and continuous processes?</li>
+                    <li class="mb-2">How do the volume and variety characteristics of a product or service influence process design decisions?</li>
+                    <li class="mb-2">What are the main advantages and disadvantages of functional (process) layout compared to product (line) layout?</li>
+                    <li class="mb-2">In what situations would a cell layout be most appropriate?</li>
+                    <li class="mb-2">What is the Customer Order Decoupling Point (CODP), and how does its position affect operations strategy?</li>
+                </ol>
+                <div class="mt-4">
+                    <a href="/quiz" class="btn btn-primary">Take Quiz on Process Design</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

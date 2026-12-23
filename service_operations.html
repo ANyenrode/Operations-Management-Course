@@ -1,0 +1,379 @@
+{% extends 'layout.html' %}
+
+{% block title %}Service Operations - Operations Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Service Operations</li>
+            </ol>
+        </nav>
+        <h1 class="section-header">Service Operations</h1>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Introduction to Service Operations</h2>
+                <p class="card-text">Service operations focus on the design, delivery, and management of intangible offerings that create value for customers. Services play a significant role in the economy, encompassing various sectors like financial services, infrastructure services, personal services, business services, and government services.</p>
+                
+                <div class="key-point my-4">
+                    <h5>Key Concept:</h5>
+                    <p>Unlike manufacturing, services are characterized by intangibility, simultaneous production and consumption, customer participation in the service process, and heterogeneity in delivery.</p>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5>Characteristics of Services:</h5>
+                        <ul>
+                            <li><strong>Intangibility:</strong> Services cannot be touched, seen, or physically possessed</li>
+                            <li><strong>Inseparability:</strong> Production and consumption occur simultaneously</li>
+                            <li><strong>Perishability:</strong> Services cannot be stored for future use</li>
+                            <li><strong>Variability:</strong> Quality and consistency can vary based on who provides the service</li>
+                            <li><strong>Customer participation:</strong> Customers are often actively involved in the service process</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Types of Service Operations:</h5>
+                        <ul>
+                            <li><strong>Professional services:</strong> High customization, high customer contact (e.g., consulting, legal services)</li>
+                            <li><strong>Service shops:</strong> Medium customization and customer contact (e.g., restaurants, retail banking)</li>
+                            <li><strong>Mass services:</strong> Low customization, limited customer contact (e.g., public transportation, online retailing)</li>
+                        </ul>
+                        
+                        <div class="alert alert-info mt-4" role="alert">
+                            <strong>Service Classification:</strong> Services can be mapped on a spectrum from high-contact, highly customized professional services to standardized, low-contact mass services. This classification helps in designing appropriate service delivery systems.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Queuing Systems in Services</h2>
+                <p class="card-text">Queuing systems are fundamental to service operations, helping manage customer waiting and service delivery. Understanding queuing theory allows managers to optimize service capacity and customer experience.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5>Components of a Queuing System:</h5>
+                        <ul>
+                            <li><strong>Customer population (source):</strong> Finite or infinite, patient or impatient</li>
+                            <li><strong>Service system:</strong> Number of lines, servers/channels, phases</li>
+                            <li><strong>Interarrival and service times:</strong> Distribution patterns of arrivals and service durations</li>
+                            <li><strong>Priority rule (queue discipline):</strong> How customers are selected for service (e.g., FCFS, priority-based)</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Queue Configurations:</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Configuration</th>
+                                        <th>Description</th>
+                                        <th>Examples</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Single line, single server</td>
+                                        <td>One queue feeding into one service point</td>
+                                        <td>Small convenience store checkout</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Single line, multiple servers</td>
+                                        <td>One queue feeding multiple parallel service points</td>
+                                        <td>Bank teller system, airport security</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Multiple lines, multiple servers</td>
+                                        <td>Separate queues for each service point</td>
+                                        <td>Traditional supermarket checkout</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Multiphase system</td>
+                                        <td>Customers move through a sequence of service phases</td>
+                                        <td>Fast food restaurant (order, pay, receive)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Psychology of Waiting:</h5>
+                        <p>Understanding the psychological aspects of waiting is crucial for service design:</p>
+                        <ul>
+                            <li>People dislike "empty" time and prefer to fill it positively</li>
+                            <li>Waiting induces anxiety, which can be reduced by providing information about expected wait times</li>
+                            <li>Customers want to be treated "fairly" while waiting, often following a first-come, first-served (FCFS) discipline</li>
+                            <li>Occupied time feels shorter than unoccupied time</li>
+                            <li>Uncertain waits seem longer than known, finite waits</li>
+                            <li>Unexplained waits seem longer than explained waits</li>
+                        </ul>
+                        
+                        <div class="alert alert-success mt-4" role="alert">
+                            <strong>Service Innovation:</strong> Many service innovations focus on managing the perception of waiting: virtual queues, appointment systems, entertainment during waits, and transparent wait time displays all improve the waiting experience.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">M/M/1 Queue Model</h2>
+                <p class="card-text">The Single-Server, Exponential Interarrival and Service Times (M/M/1) model is a fundamental queuing model with specific assumptions that allow for analytical solutions to key performance measures.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5>M/M/1 Assumptions:</h5>
+                        <ul>
+                            <li>Single server</li>
+                            <li>Single phase</li>
+                            <li>Infinite input source</li>
+                            <li>No balking or reneging (customers join the queue and stay until served)</li>
+                            <li>Exponential interarrival times (Poisson arrival process)</li>
+                            <li>Exponential service times</li>
+                            <li>Single waiting line with unlimited length</li>
+                            <li>First-come, first-served (FCFS) priority discipline</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Key Parameters:</h5>
+                        <ul>
+                            <li><strong>λ (lambda):</strong> Mean arrival rate (expected capacity demand per time unit)</li>
+                            <li><strong>μ (mu):</strong> Mean service rate (expected capacity per time unit)</li>
+                            <li><strong>ρ (rho):</strong> Service utilization factor, calculated as ρ = λ / μ</li>
+                        </ul>
+                        
+                        <div class="key-point mt-4">
+                            <p><strong>Stability Condition:</strong> For a stable queue (one that doesn't grow indefinitely), λ must be less than μ, or equivalently, ρ must be less than 1.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>M/M/1 Performance Formulas:</h5>
+                        
+                        <div class="formula mt-3">
+                            <strong>Service Utilization Factor:</strong><br>
+                            ρ = λ / μ
+                        </div>
+                        
+                        <div class="formula mt-3">
+                            <strong>Average number of customers in the system:</strong><br>
+                            L = λ / (μ - λ) = ρ / (1 - ρ)
+                        </div>
+                        
+                        <div class="formula mt-3">
+                            <strong>Average number of customers in the queue:</strong><br>
+                            Lq = λ² / [μ(μ - λ)] = ρ² / (1 - ρ)
+                        </div>
+                        
+                        <div class="formula mt-3">
+                            <strong>Average time spent in the system:</strong><br>
+                            W = 1 / (μ - λ) = L / λ
+                        </div>
+                        
+                        <div class="formula mt-3">
+                            <strong>Average time spent in the queue:</strong><br>
+                            Wq = λ / [μ(μ - λ)] = W - 1/μ = Lq / λ
+                        </div>
+                        
+                        <div class="chart-container mt-4">
+                            <canvas id="queue-chart"></canvas>
+                        </div>
+                        <p class="text-center text-muted small mt-2">Queue length dramatically increases as utilization approaches 100%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Service Design Principles</h2>
+                <p class="card-text">Effective service design requires balancing customer experience with operational efficiency. Several principles guide the design of service systems and processes.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5>Service Design Considerations:</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Element</th>
+                                        <th>Description</th>
+                                        <th>Design Implications</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Service Package</strong></td>
+                                        <td>The bundle of goods and services provided to the customer</td>
+                                        <td>Define core and supplementary services, tangible and intangible elements</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Service Delivery System</strong></td>
+                                        <td>How the service is produced and delivered</td>
+                                        <td>Front-stage vs. back-stage operations, customer contact points, technology integration</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Servicescape</strong></td>
+                                        <td>The physical environment where service occurs</td>
+                                        <td>Layout, ambiance, signage, furnishings that impact customer experience</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Service Capacity</strong></td>
+                                        <td>The maximum service output possible</td>
+                                        <td>Fixed vs. variable capacity, capacity strategies (chase demand vs. level capacity)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Service Quality</strong></td>
+                                        <td>How well the service meets customer expectations</td>
+                                        <td>Reliability, responsiveness, assurance, empathy, and tangibles</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <h5 class="mt-4">Service Blueprinting:</h5>
+                        <p>Service blueprinting is a process mapping technique that shows the service delivery process from the customer's perspective, highlighting:</p>
+                        <ul>
+                            <li>Customer actions and touchpoints</li>
+                            <li>Visible front-stage employee actions (onstage)</li>
+                            <li>Invisible back-stage employee actions (backstage)</li>
+                            <li>Support processes</li>
+                            <li>Physical evidence at each stage</li>
+                        </ul>
+                        
+                        <div class="interactive-element mt-4">
+                            <h5 class="mb-3">Simplified Service Blueprint Example</h5>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="border rounded p-3">
+                                        <div class="row border-bottom pb-2 mb-2">
+                                            <div class="col-3 text-muted">Stage</div>
+                                            <div class="col-3 text-center">Arrival</div>
+                                            <div class="col-3 text-center">Service</div>
+                                            <div class="col-3 text-center">Departure</div>
+                                        </div>
+                                        <div class="row border-bottom pb-2 mb-2">
+                                            <div class="col-3 text-muted">Customer Actions</div>
+                                            <div class="col-3 text-center">Enter facility<br>Join queue</div>
+                                            <div class="col-3 text-center">Provide information<br>Receive service</div>
+                                            <div class="col-3 text-center">Provide feedback<br>Exit facility</div>
+                                        </div>
+                                        <div class="row border-bottom pb-2 mb-2">
+                                            <div class="col-3 text-muted">Onstage Actions</div>
+                                            <div class="col-3 text-center">Greet customer<br>Manage queue</div>
+                                            <div class="col-3 text-center">Process request<br>Deliver service</div>
+                                            <div class="col-3 text-center">Thank customer<br>Solicit feedback</div>
+                                        </div>
+                                        <div class="row border-bottom pb-2 mb-2">
+                                            <div class="col-3 text-muted">Backstage Actions</div>
+                                            <div class="col-3 text-center">Monitor wait times<br>Prepare for service</div>
+                                            <div class="col-3 text-center">Access systems<br>Process internal steps</div>
+                                            <div class="col-3 text-center">Record transaction<br>Update customer profile</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-3 text-muted">Support Processes</div>
+                                            <div class="col-3 text-center">Queue management system<br>Customer database</div>
+                                            <div class="col-3 text-center">Service systems<br>Internal communication</div>
+                                            <div class="col-3 text-center">Feedback mechanisms<br>Data analysis</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Case Study: Call Center Operations</h2>
+                <p class="card-text">Call centers represent a quintessential service operation where queuing theory and service design principles directly impact both operational efficiency and customer satisfaction.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5>Operational Challenges:</h5>
+                        <ul>
+                            <li><strong>Demand variability:</strong> Call volumes fluctuate by time of day, day of week, and seasonally</li>
+                            <li><strong>Staffing decisions:</strong> Balancing service level with labor costs</li>
+                            <li><strong>Service time variability:</strong> Different customer issues require varying handling times</li>
+                            <li><strong>Customer patience:</strong> Customers may abandon calls if wait times are too long</li>
+                            <li><strong>Agent skill matching:</strong> Routing calls to agents with appropriate skills</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Application of Queuing Theory:</h5>
+                        <p>Call centers typically use more complex queuing models than M/M/1, such as M/M/c (multiple servers) or models that account for customer abandonment. The key metrics include:</p>
+                        <ul>
+                            <li><strong>Service level:</strong> Percentage of calls answered within a target time (e.g., 80% of calls answered within 20 seconds)</li>
+                            <li><strong>Abandonment rate:</strong> Percentage of customers who hang up before being served</li>
+                            <li><strong>Average handling time (AHT):</strong> Average time spent serving each customer</li>
+                            <li><strong>Occupancy:</strong> Percentage of time agents are actively handling calls</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Technology and Innovation:</h5>
+                        <ul>
+                            <li><strong>Interactive Voice Response (IVR):</strong> Automated systems that handle routine inquiries and route calls</li>
+                            <li><strong>Skills-based routing:</strong> Directing calls to agents with specific expertise</li>
+                            <li><strong>Workforce management systems:</strong> Software that forecasts call volumes and optimizes staffing schedules</li>
+                            <li><strong>Callback options:</strong> Allowing customers to request a callback rather than waiting on hold</li>
+                            <li><strong>Omnichannel integration:</strong> Coordinating service across phone, chat, email, and social media</li>
+                        </ul>
+                        
+                        <div class="alert alert-warning mt-4" role="alert">
+                            <strong>Key Insight:</strong> Call centers exemplify the trade-off between efficiency (agent utilization) and responsiveness (wait times). As utilization increases, wait times grow exponentially, highlighting the importance of finding the right balance for both operational cost and customer experience.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4 mb-3">Self-Check Questions</h2>
+                <ol>
+                    <li class="mb-2">What are the key components of a queuing system, and how do they impact service operations?</li>
+                    <li class="mb-2">Explain the psychology of waiting and how it affects customer perception of service quality.</li>
+                    <li class="mb-2">What are the assumptions of the M/M/1 queue model, and what limitations do these create for real-world applications?</li>
+                    <li class="mb-2">How is the service utilization factor (ρ) calculated, and why must it be less than 1 for a stable system?</li>
+                    <li class="mb-2">What is service blueprinting, and how does it help in designing effective service operations?</li>
+                </ol>
+                <div class="mt-4">
+                    <a href="/quiz" class="btn btn-primary">Take Quiz on Service Operations</a>
+                    <a href="/calculators" class="btn btn-success ms-2">Try Queuing Calculator</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}
